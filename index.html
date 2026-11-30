@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Machine Learning for Beginners — Copilot &amp; Gemini Labs</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --sidebar-w: 280px;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      height: 62px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+    .menu-btn {
+      display: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Layout */
+    .layout {
+      display: flex;
+      max-width: 1360px;
+      margin: 0 auto;
+      min-height: calc(100vh - 62px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      padding: 24px 16px;
+      border-right: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 62px;
+      height: calc(100vh - 62px);
+      overflow-y: auto;
+    }
+    .nav-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 0 12px;
+      margin: 18px 0 8px;
+    }
+    .nav-label:first-child { margin-top: 0; }
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      margin-bottom: 4px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #bfdbfe;
+    }
+    .sidebar-dl {
+      display: block;
+      padding: 9px 12px;
+      margin-bottom: 6px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .sidebar-dl:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .sidebar-dl small {
+      display: block;
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 32px 40px 64px;
+    }
+    .section-view {
+      display: none;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .section-view.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Cards */
+    h1 {
+      font-size: 2rem;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    h2 {
+      font-size: 1.45rem;
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border);
+      color: var(--text);
+    }
+    h3 {
+      font-size: 1.12rem;
+      margin: 22px 0 10px;
+      color: var(--text);
+    }
+    p { margin: 0 0 14px; color: #1e293b; }
+    ul, ol { margin: 0 0 16px; padding-left: 22px; }
+    li { margin-bottom: 6px; color: #1e293b; }
+
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pill.blue { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
+    .pill.green { background: var(--green-soft); color: var(--green); border-color: #a7f3d0; }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 20px 0;
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+    }
+    .callout.amber { border-left-color: var(--amber); background: var(--amber-soft); }
+    .callout.green { border-left-color: var(--green); background: var(--green-soft); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-soft); }
+    .callout.rose { border-left-color: var(--rose); background: var(--rose-soft); }
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Grid Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h3 { margin-top: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-purple {
+      background: var(--purple);
+      color: #ffffff;
+    }
+    .btn-purple:hover { background: #6d28d9; }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+
+    /* Prompt Copy Box */
+    .prompt-box {
+      margin: 18px 0 22px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #334155;
+      box-shadow: var(--shadow);
+    }
+    .prompt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .copy-btn {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .copy-btn:hover { background: #2563eb; }
+    .copy-btn.copied { background: #10b981; }
+    .prompt-body {
+      margin: 0;
+      padding: 16px 18px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Step Container */
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 24px 0;
+      box-shadow: var(--shadow);
+    }
+    .step-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+    }
+    .step-card h3 {
+      margin-top: 4px;
+      font-size: 1.24rem;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 11px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: var(--text);
+    }
+    tr:last-child td { border-bottom: none; }
+
+    /* Images */
+    .diagram-frame {
+      margin: 22px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .diagram-frame img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Details / Accordion for Expected Output */
+    .sub-block {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 12px 0;
+    }
+    .sub-block strong.sub-title {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      .menu-btn { display: inline-block; }
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 62px;
+        z-index: 45;
+        transition: left 0.2s ease;
+        box-shadow: 4px 0 20px rgba(15, 23, 42, 0.15);
+      }
+      .sidebar.open { left: 0; }
+      .main { padding: 22px 18px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="#home" onclick="switchSection('home')">
+      <span>🛡️ Cybersecurity AI &amp; ML Labs</span>
+      <span class="brand-badge">Beginner Friendly • No Python Needed</span>
+    </a>
+    <button class="menu-btn" onclick="toggleSidebar()">☰ Menu</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-label">Course Navigation</div>
+      <button class="nav-btn active" data-target="home" onclick="switchSection('home')">🏠 Home &amp; Quick Start</button>
+      <button class="nav-btn" data-target="foundations" onclick="switchSection('foundations')">🧠 Module 1: AI, ML, DL &amp; GenAI</button>
+      <button class="nav-btn" data-target="lab1" onclick="switchSection('lab1')">📧 Lab 1: Phishing Detection</button>
+      <button class="nav-btn" data-target="lab2" onclick="switchSection('lab2')">🕸️ Lab 2: Anomaly Clustering</button>
+
+      <div class="nav-label">Direct Dataset Downloads</div>
+      <a class="sidebar-dl" href="datasets/phishing_emails_dataset.csv" download="phishing_emails_dataset.csv">
+        ⬇️ phishing_emails_dataset.csv
+        <small>Lab 1 • 215 rows × 12 cols</small>
+      </a>
+      <a class="sidebar-dl" href="datasets/network_login_clustering_dataset.csv" download="network_login_clustering_dataset.csv">
+        ⬇️ network_login_clustering_dataset.csv
+        <small>Lab 2 • 215 rows × 10 cols</small>
+      </a>
+
+      <div class="nav-label">Tools Needed</div>
+      <div style="padding: 0 12px; font-size: 0.83rem; color: var(--text-muted);">
+        Use <a href="https://gemini.google.com/" target="_blank" rel="noopener">Google Gemini</a> or
+        <a href="https://copilot.microsoft.com/" target="_blank" rel="noopener">Microsoft Copilot</a> with CSV upload enabled.
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- ==================== HOME SECTION ==================== -->
+      <section id="home" class="section-view active">
+        <div class="hero">
+          <div class="hero-meta">
+            <span class="pill blue">Absolute Beginner</span>
+            <span class="pill purple">Cybersecurity Scenarios</span>
+            <span class="pill green">Microsoft Copilot &amp; Google Gemini</span>
+          </div>
+          <h1>Cybersecurity Machine Learning for Absolute Beginners</h1>
+          <p style="font-size: 1.05rem; margin-bottom: 18px;">
+            Learn what <strong>Artificial Intelligence, Machine Learning, Deep Learning, and Generative AI</strong> are—then train two real cybersecurity ML models step by step using copy-paste prompts and realistic messy datasets. Zero Python experience required!
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+            <button class="btn btn-primary" onclick="switchSection('foundations')">Start Module 1: Learn AI Basics →</button>
+            <button class="btn btn-outline" onclick="switchSection('lab1')">Jump to Lab 1 (Phishing)</button>
+            <button class="btn btn-outline" onclick="switchSection('lab2')">Jump to Lab 2 (Clustering)</button>
+          </div>
+        </div>
+
+        <h2>📦 Direct Dataset Downloads</h2>
+        <p>Each lab gives you <strong>two choices</strong>: download our ready-to-use messy cybersecurity dataset directly below, OR use the optional prompt inside each lab to watch Copilot/Gemini generate a brand-new synthetic dataset from scratch.</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="pill blue" style="margin-bottom: 10px;">Lab 1 Dataset • Supervised</span>
+            <h3>Phishing Emails CSV</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              <strong>215 emails × 12 columns.</strong> Includes 5 duplicates, 8 blanks, messy labels (<code>PHISH</code>, <code>SAFE</code>), mixed dates, and extreme outliers (<code>-14</code> words, <code>999999</code> domain age).
+            </p>
+            <a class="btn btn-primary" href="datasets/phishing_emails_dataset.csv" download="phishing_emails_dataset.csv">⬇️ Download Phishing CSV</a>
+          </div>
+          <div class="card">
+            <span class="pill purple" style="margin-bottom: 10px;">Lab 2 Dataset • Unsupervised</span>
+            <h3>SOC Login &amp; Network CSV</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              <strong>215 sessions × 10 columns (Unlabeled).</strong> Hides 4 realistic behavior groups (including Brute-Force &amp; Data Exfiltration) plus 5 duplicates, 7 blanks, and 7 sensor glitches.
+            </p>
+            <a class="btn btn-purple" href="datasets/network_login_clustering_dataset.csv" download="network_login_clustering_dataset.csv">⬇️ Download Clustering CSV</a>
+          </div>
+        </div>
+
+        <h2>🗺️ Course Roadmap</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>Module / Lab</th>
+                <th>What You Will Master</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1</strong></td>
+                <td>AI Foundations</td>
+                <td>What is AI? ML, DL &amp; GenAI as subsets; Supervised vs. Unsupervised Learning</td>
+                <td><button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchSection('foundations')">Read Module 1</button></td>
+              </tr>
+              <tr>
+                <td><strong>2</strong></td>
+                <td>Lab 1: Phishing Detection</td>
+                <td>Audit &amp; clean messy emails, encode categories, 80/20 Train/Test split, train Random Forest, read Confusion Matrix</td>
+                <td><button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchSection('lab1')">Open Lab 1</button></td>
+              </tr>
+              <tr>
+                <td><strong>3</strong></td>
+                <td>Lab 2: Anomaly Clustering</td>
+                <td>Separate glitches from real hackers, scale features (<code>StandardScaler</code>), train K-Means, profile 4 SOC clusters</td>
+                <td><button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchSection('lab2')">Open Lab 2</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout amber">
+          <span class="callout-title">💡 How to Succeed in These Labs (5-Minute Rule)</span>
+          <ol style="margin-bottom: 0;">
+            <li><strong>Never paste everything in one giant prompt.</strong> Run Steps 1–7 one prompt at a time so the AI cleans and validates carefully.</li>
+            <li><strong>Use the Copy buttons</strong> on every dark prompt box below—they include the exact Persona, Tone, and Guardrails for beginners.</li>
+            <li><strong>Talk back anytime!</strong> If you don't understand a word or think the AI made a mistake, copy one of the <em>Follow-Up &amp; Correction Prompts</em> at the bottom of each lab.</li>
+          </ol>
+        </div>
+
+        <div class="diagram-frame">
+          <img src="images/ai_ml_dl_genai_subsets.png" alt="Concentric circles showing AI, Machine Learning, Deep Learning, and Generative AI" />
+          <div class="diagram-caption">Visual map of how AI, Machine Learning, Deep Learning, and Generative AI relate to one another.</div>
+        </div>
+      </section>
+
+      <!-- ==================== MODULE 1: FOUNDATIONS ==================== -->
+      <section id="foundations" class="section-view">
+        <div class="hero">
+          <div class="hero-meta">
+            <span class="pill blue">Module 1 • Learning Material</span>
+            <span class="pill green">Plain English</span>
+          </div>
+          <h1>Foundations: What Are AI, ML, Deep Learning &amp; GenAI?</h1>
+          <p style="margin-bottom: 0;">Before training your first cybersecurity model, let's build a crystal-clear mental picture of how these four buzzwords fit together.</p>
+        </div>
+
+        <h2>1. What Is Artificial Intelligence (AI)?</h2>
+        <p><strong>Artificial Intelligence (AI)</strong> is the broad field of building computer systems that can perform tasks normally requiring human intelligence—such as spotting patterns, understanding language, making decisions, or detecting threats.</p>
+        <p>Think of AI as the <strong>entire umbrella</strong>. Early AI systems relied on humans writing rigid rules by hand:</p>
+        <ul>
+          <li><em>Old rule-based cybersecurity:</em> <code>IF email contains "lottery" THEN mark as spam</code>.</li>
+          <li><strong>The flaw:</strong> Attackers simply wrote <code>"l0ttery"</code> or <code>"urgent prize"</code>, and the static rule failed.</li>
+        </ul>
+        <p>To keep up with clever attackers, computers needed to <strong>learn patterns directly from examples</strong>. That takes us inside the next circle.</p>
+
+        <h2>2. AI, Machine Learning, Deep Learning &amp; GenAI as Subsets</h2>
+        <p>People often mix up <strong>AI</strong>, <strong>ML</strong>, <strong>DL</strong>, and <strong>GenAI</strong>. In reality, they fit inside each other like <strong>Russian nesting dolls</strong>—each inner circle is a specialized subset of the circle outside it:</p>
+
+        <div class="diagram-frame">
+          <img src="images/ai_ml_dl_genai_subsets.png" alt="AI, Machine Learning, Deep Learning, and Generative AI nested subsets" />
+          <div class="diagram-caption">AI ⊃ Machine Learning ⊃ Deep Learning ⊃ Generative AI</div>
+        </div>
+
+        <div class="card-grid">
+          <div class="card" style="border-top: 4px solid #2563eb;">
+            <h3>1. Artificial Intelligence (AI)</h3>
+            <p><strong>Broadest Umbrella:</strong> Any smart computer system mimicking human decision-making—whether rule-based or learning-based.</p>
+            <p style="margin-bottom: 0;"><em>Cyber Example:</em> Rule-based spam filter or smart firewall.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid #4f46e5;">
+            <h3>2. Machine Learning (ML)</h3>
+            <p><strong>Subset of AI:</strong> Computers learn patterns directly from historical spreadsheets/data instead of hard-coded <code>if/else</code> rules.</p>
+            <p style="margin-bottom: 0;"><em>Your Labs:</em> Phishing detection (Lab 1) &amp; login clustering (Lab 2).</p>
+          </div>
+          <div class="card" style="border-top: 4px solid #7c3aed;">
+            <h3>3. Deep Learning (DL)</h3>
+            <p><strong>Subset of ML:</strong> Uses multi-layered <em>Neural Networks</em> (inspired by the human brain) to understand massive text, image, or audio data.</p>
+            <p style="margin-bottom: 0;"><em>Cyber Example:</em> Spotting deepfake voice scams or malware binaries.</p>
+          </div>
+          <div class="card" style="border-top: 4px solid #db2777;">
+            <h3>4. Generative AI (GenAI)</h3>
+            <p><strong>Subset of DL:</strong> Large Language Models (like <strong>Copilot</strong> &amp; <strong>Gemini</strong>) that create brand-new text, code, charts, and explanations.</p>
+            <p style="margin-bottom: 0;"><em>Your Role:</em> Use GenAI as your co-pilot to clean data and train ML models!</p>
+          </div>
+        </div>
+
+        <h2>3. Two Core Types of Machine Learning</h2>
+        <p>In your two hands-on cybersecurity labs, you will train two completely different styles of Machine Learning:</p>
+
+        <div class="diagram-frame">
+          <img src="images/supervised_vs_unsupervised.png" alt="Supervised vs Unsupervised Learning comparison" />
+          <div class="diagram-caption">Lab 1 uses Supervised Learning (Answer Key provided); Lab 2 uses Unsupervised Learning (No Answer Key).</div>
+        </div>
+
+        <h2>4. How You Train ML Models Using Copilot or Gemini</h2>
+        <p>Both <strong>Microsoft Copilot</strong> and <strong>Google Gemini</strong> can read uploaded CSV files, execute data-science steps behind the scenes, generate charts, and explain every finding in plain English.</p>
+
+        <div class="diagram-frame">
+          <img src="images/genai_lab_workflow.png" alt="6-Step GenAI Machine Learning Workflow" />
+          <div class="diagram-caption">Always follow one clear step at a time instead of dumping everything into a single prompt.</div>
+        </div>
+
+        <div class="callout green">
+          <span class="callout-title">✅ 5 Golden Rules Before You Start Lab 1</span>
+          <ol style="margin-bottom: 0;">
+            <li><strong>One step per prompt:</strong> Never ask AI to clean, train, and evaluate all at once.</li>
+            <li><strong>Assign a Persona &amp; Tone:</strong> Every lab prompt tells the AI to act as a <em>patient Senior Cybersecurity Data Scientist teaching an absolute beginner</em>.</li>
+            <li><strong>Expect messy data:</strong> Our datasets include real-world duplicates, blanks, typos, and sensor glitches—fixing them is called <strong>Preprocessing</strong>.</li>
+            <li><strong>Verify the AI's work:</strong> Compare what the AI prints against each step's <em>Expected Output</em>.</li>
+            <li><strong>Speak up when confused:</strong> If anything is unclear or looks wrong, reply with a follow-up prompt!</li>
+          </ol>
+        </div>
+
+        <div class="footer-nav">
+          <button class="btn btn-outline" onclick="switchSection('home')">← Back to Home</button>
+          <button class="btn btn-primary" onclick="switchSection('lab1')">Continue to Lab 1: Phishing Detection →</button>
+        </div>
+      </section>
+
+      <!-- ==================== LAB 1: PHISHING ==================== -->
+      <section id="lab1" class="section-view">
+        <div class="hero">
+          <div class="hero-meta">
+            <span class="pill blue">Lab 1 • Supervised Classification</span>
+            <span class="pill green">No Python Needed</span>
+            <span class="pill">30–40 Minutes</span>
+          </div>
+          <h1>Lab 1: Catching Phishing Emails with Supervised ML</h1>
+          <p style="margin-bottom: 0;">Act as a Junior Cybersecurity Analyst partnering with Copilot or Gemini to audit messy email logs, clean outliers, split data properly, and train a Phishing Detection Classifier.</p>
+        </div>
+
+        <div class="callout amber">
+          <span class="callout-title">💡 Remember: Talk Back to the AI Anytime!</span>
+          Send Steps <strong>1 to 7</strong> one at a time. Whenever you don't understand an explanation—or if you think the AI skipped a rule or gave a weird answer—jump to the <a href="#lab1-troubleshoot">Troubleshooting &amp; Follow-Up Prompts</a> below and paste a follow-up!
+        </div>
+
+        <div class="card-grid">
+          <div class="card" style="border-top: 4px solid #2563eb;">
+            <h3>🏢 1. The Business Problem</h3>
+            <ul style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>Company Context:</strong> <strong>FinTrust Corp</strong> (1,200 employees) is hit daily by phishing emails mimicking IT Helpdesk, HR payroll, and Microsoft 365 alerts.</li>
+              <li><strong>Why Keyword Rules Fail:</strong> Blocking words like <code>"urgent"</code> misses lookalike domains (<code>paypa1-verify-account.net</code>) while falsely blocking legitimate HR emails (<code>Q3 Benefits Enrollment</code>).</li>
+              <li><strong>Business Goal:</strong> Build an automated Email Triage Model combining multiple signals (domain age, SPF/DKIM, urgency, links, attachments) to stop threats without blocking real work.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid #059669;">
+            <h3>🎬 2. The Scenario (Your Mission)</h3>
+            <ul style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>Your Role:</strong> Newly hired <strong>Junior Cybersecurity Analyst</strong> on the Email Defense Team.</li>
+              <li><strong>The Situation:</strong> Senior analysts exported <strong>215 recent historical emails</strong> labeled <code>Phishing</code> or <code>Legitimate</code>, but the log is messy (duplicates, blanks, <code>PHISH</code>/<code>SAFE</code> typos, and broken values like <code>-14</code> words or <code>999,999</code> domain age).</li>
+              <li><strong>Your Mission:</strong> Partner with Copilot or Gemini step by step to clean the data, train a classifier, and test it on incoming emails.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 0 -->
+        <div class="step-card">
+          <span class="step-badge">Step 0 • Get Your Data</span>
+          <h3>Choose Option A (Direct Download) or Option B (Generate with AI)</h3>
+          <p><strong>Option A (Recommended):</strong> Download the pre-built messy dataset (<code>215</code> emails, <code>12</code> columns) and keep it ready to upload:</p>
+          <p><a class="btn btn-primary" href="datasets/phishing_emails_dataset.csv" download="phishing_emails_dataset.csv">⬇️ Download phishing_emails_dataset.csv</a></p>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+          <p><strong>Option B (Optional):</strong> Want to watch Gemini or Copilot create a synthetic dataset from scratch? Open a <em>separate chat</em>, copy this prompt, save the CSV, and then start a fresh chat for Step 1:</p>
+
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Optional Prompt — Generate Synthetic Phishing Dataset</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as a Senior Cybersecurity Data Engineer creating a practice dataset for an absolute beginner learning Machine Learning.
+
+Tone &amp; Style: Clear, helpful, and structured.
+
+Task:
+Generate a synthetic cybersecurity dataset of 200 emails in downloadable CSV format named "phishing_emails_dataset.csv" with these exact 12 columns:
+1. email_id (e.g., EML-1001)
+2. received_timestamp (mostly YYYY-MM-DD HH:MM:SS, with a few MM/DD/YYYY HH:MM AM/PM)
+3. sender_domain (realistic legitimate domains like company-corp.com, github.com, and lookalike phishing domains like micros0ft-security-alert.com)
+4. subject_line (realistic corporate vs. urgent phishing subjects)
+5. word_count (mostly 45–480)
+6. num_links (0–7)
+7. has_attachment (Yes or No)
+8. attachment_type (No_Attachment, .pdf, .docx, .zip, .html, .xlsm, .exe)
+9. urgency_score (1 to 10)
+10. spf_dkim_pass (Pass, Fail, or Neutral)
+11. sender_domain_age_days (1–60 days for most phishing, 450–5500 days for most legitimate)
+12. label (Phishing or Legitimate)
+
+Important — Make it realistic and messy so I can practice cleaning it:
+- Include 5 exact duplicate rows.
+- Leave 6–8 random blank/missing cells across different columns (including 2 missing labels).
+- Add inconsistent text casing in labels (like "PHISH", "phishing", "SAFE", "Legit") and Yes/No/Pass/Fail columns.
+- Add 6–8 impossible outliers (like word_count = -14 or 48500, num_links = 999 or -2, urgency_score = 99 or -5, sender_domain_age_days = -99 or 999999).
+
+Give me a direct download link for the CSV file and briefly confirm how many rows and messy issues you included.</pre>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+          <span class="step-badge">Step 1 • Explore</span>
+          <h3>Upload the CSV &amp; Take a First Look</h3>
+          <p>Open a <strong>fresh chat</strong> in Microsoft Copilot or Google Gemini, click the <strong>Upload / Attach (<code>+</code>)</strong> button, select <code>phishing_emails_dataset.csv</code>, and paste Prompt 1:</p>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 1 — Explore the Dataset</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as a patient Senior Cybersecurity Data Scientist teaching an absolute beginner who has never written Python or trained an ML model before.
+
+Tone &amp; Style: Friendly, encouraging, plain English. Avoid unexplained technical jargon. Do NOT clean or train anything yet—just explore.
+
+Task:
+I just uploaded "phishing_emails_dataset.csv". Please inspect it and tell me:
+1. How many rows (emails) and columns (features) are in this dataset?
+2. Show a simple table explaining what each column means in cybersecurity terms.
+3. Show the first 5 rows so I can see what the data looks like.
+4. Which column is our "target" (the answer key we want our model to learn to predict)?
+
+Wait for my next instruction after answering these 4 points.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Dimensions:</strong> <code>215</code> rows (emails) and <code>12</code> columns (clues).</li>
+              <li><strong>Target Column:</strong> <code>label</code> (<code>Phishing</code> vs. <code>Legitimate</code>)—this is our Supervised Learning "answer key."</li>
+              <li><strong>Why pause here?</strong> Always inspect a raw spreadsheet before changing anything!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <span class="step-badge">Step 2 • Data Audit</span>
+          <h3>Find Messy Data, Blanks &amp; Extreme Outliers</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 2 — Data Quality Health Check</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your role as my patient Cybersecurity Data Science mentor. Keep explanations simple and clear.
+
+Task:
+Do a complete "health check" on the dataset, WITHOUT modifying anything yet. Check for and report in simple bullet points or tables:
+1. Duplicate rows: Are there any exact duplicate rows or repeated email_ids?
+2. Missing values: Which columns have blank/empty cells, and how many?
+3. Inconsistent text/labels: List every unique value in "label", "has_attachment", and "spf_dkim_pass" (to spot typos or mixed uppercase/lowercase).
+4. Impossible numbers &amp; extreme outliers: Check min and max values for "word_count", "num_links", "urgency_score", and "sender_domain_age_days". Highlight any numbers that are physically impossible or look like sensor glitches.
+5. Date formatting: Are all timestamps in "received_timestamp" formatted the same way?
+
+Explain in 2–3 simple sentences why these problems would confuse a Machine Learning model if we skipped fixing them. Wait for my next step.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Duplicates:</strong> <code>5</code> exact duplicates.</li>
+              <li><strong>Missing Values:</strong> <code>8</code> blank cells across <code>6</code> columns (including <code>2</code> missing <code>label</code> rows).</li>
+              <li><strong>Messy Labels/Text:</strong> <code>label</code> contains <code>SAFE</code>, <code>Legit</code>, <code>PHISH</code>, <code>phishing</code>; <code>has_attachment</code> has <code>Y</code>, <code>FALSE</code>, <code>no</code>.</li>
+              <li><strong>Outliers:</strong> <code>word_count</code> = <code>-14</code> &amp; <code>48,500</code>; <code>num_links</code> = <code>-2</code> &amp; <code>999</code>; <code>urgency_score</code> = <code>-5</code> &amp; <code>99</code>; <code>sender_domain_age_days</code> = <code>-99</code> &amp; <code>999,999</code>.</li>
+              <li><strong>Why this matters:</strong> To a computer, <code>"Phishing"</code> and <code>"PHISH"</code> look like two separate categories unless standardized, and <code>999,999</code> ruins averages!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <span class="step-badge">Step 3 • Preprocessing Part 1</span>
+          <h3>Clean Duplicates, Labels &amp; Impossible Outliers</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 3 — Clean &amp; Standardize the Dataset</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Great job finding those issues! Staying in your beginner-friendly mentor role, please clean the dataset step by step using these exact rules:
+
+1. Remove exact duplicate rows.
+2. Standardize text categories:
+   - In "label": map "phishing", "phish" -&gt; "Phishing"; map "legitimate", "legit", "safe" -&gt; "Legitimate" (ignore uppercase/lowercase).
+   - Drop any rows where "label" is still missing (because we cannot teach a supervised model without an answer key).
+   - Standardize "has_attachment" to strictly "Yes" or "No" (e.g., Y -&gt; Yes, FALSE/no -&gt; No).
+   - Standardize "spf_dkim_pass" to "Pass", "Fail", or "Neutral".
+3. Fix impossible values and extreme outliers by replacing them with empty (missing) first, then filling them safely:
+   - word_count: valid range 1 to 5,000
+   - num_links: valid range 0 to 50
+   - urgency_score: valid range 1 to 10
+   - sender_domain_age_days: valid range 0 to 15,000
+4. Fill remaining missing values cleanly:
+   - Fill missing numbers with the column's median (middle value).
+   - Fill missing text categories (like spf_dkim_pass or sender_domain) with the most common value (or "Unknown" for domain).
+
+After cleaning, show me:
+- Before vs. After row count.
+- Confirmation that there are 0 missing values and only 2 clean labels ("Phishing" and "Legitimate").
+- New min/max values for the numeric columns.
+- Explain in simple terms why we used the "median" instead of deleting every row with a missing cell.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Clean Count:</strong> <code>215</code> → removes <code>5</code> duplicates → drops <code>2</code> missing-label rows → <strong><code>208</code> clean emails</strong> remain, with <code>0</code> missing values!</li>
+              <li><strong>Why Median?</strong> Dropping every row with one missing clue wastes good data. Filling with the <em>median</em> (middle value) preserves the row safely.</li>
+            </ul>
+          </div>
+          <div class="diagram-frame">
+            <img src="images/lab1_phishing_patterns.png" alt="Lab 1 clean phishing vs legitimate patterns" />
+            <div class="diagram-caption">Once outliers are removed, phishing emails (red triangles: brand-new domains &amp; high urgency) separate clearly from safe emails (green dots).</div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <span class="step-badge">Step 4 • Preprocessing Part 2</span>
+          <h3>Convert Text to Numbers &amp; Split Train vs. Test (80/20)</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 4 — Feature Encoding &amp; Train/Test Split</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your mentor role and keep explaining like I am a complete beginner.
+
+Now let's prepare our 208 clean emails for Machine Learning:
+1. Drop columns that shouldn't be memorized by the model: "email_id", "received_timestamp", "sender_domain", and "subject_line" (explain briefly why we drop email_id and raw text/IDs for this first baseline model).
+2. Convert our remaining text columns ("has_attachment", "attachment_type", "spf_dkim_pass") into numbers (one-hot encoding / dummy variables), and convert "label" into 1 = Phishing and 0 = Legitimate.
+3. Split the dataset into:
+   - 80% Training Set (to study from)
+   - 20% Testing Set (to grade the model fairly on unseen emails)
+   Use a stratified split so both sets have the same Phishing vs. Legitimate ratio.
+
+Show me:
+- How many emails went into Training vs. Testing.
+- A sample of 3 rows of the number-only prepared features so I can see what encoding looks like.
+- Explain the "Train/Test Split" using a simple everyday analogy.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Split:</strong> <code>166</code> Training emails (80%) and <code>42</code> Testing emails (20%).</li>
+              <li><strong>Encoding:</strong> Categories like <code>spf_dkim_pass = Fail</code> become binary <code>0/1</code> switches so math models can read them.</li>
+              <li><strong>Analogy:</strong> Training data = <em>practice flashcards</em>; Testing data = <em>the unseen final exam</em>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+          <span class="step-badge">Step 5 • Train Model</span>
+          <h3>Train the Phishing Classifier &amp; See What It Learned</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 5 — Train Random Forest Model</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Staying in your friendly mentor role, please train a beginner-friendly classification model (a Random Forest Classifier) on our 80% Training Set only.
+
+After training, tell me in plain English:
+1. Confirm the model was trained ONLY on the Training Set.
+2. What are the Top 5 most important clues (Feature Importance) the model used to decide if an email is phishing? Show a simple bar chart or ranked table.
+3. Translate those Top 5 clues into real-world cybersecurity sense (e.g., why does domain age or urgency matter?).
+
+Do not test on the final Testing Set yet—we will do that in the next step!</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <p style="margin-bottom: 0;">Top clues typically rank as: <strong>1.</strong> <code>sender_domain_age_days</code> (phishers use brand-new domains), <strong>2.</strong> <code>urgency_score</code> (fake panic), <strong>3.</strong> <code>spf_dkim_pass</code> (failed authentication), <strong>4.</strong> <code>num_links</code>, and <strong>5.</strong> <code>word_count</code> / <code>attachment_type</code>.</p>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card">
+          <span class="step-badge">Step 6 • Evaluate</span>
+          <h3>Grade the Model on Unseen Test Emails</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 6 — Accuracy &amp; Confusion Matrix</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Now let's give our trained model its "Final Exam" on the 20% Testing Set (~42 unseen emails).
+
+Stay in your patient mentor role and show me:
+1. Overall Accuracy (% of test emails predicted correctly).
+2. A Confusion Matrix (a 2x2 grid showing Correct vs. Mistake counts), plus Precision and Recall for Phishing.
+3. Explain every single box in the Confusion Matrix using plain cybersecurity English:
+   - True Positive (caught phishing)
+   - True Negative (allowed safe email)
+   - False Positive (safe email blocked by mistake—what happens to employees?)
+   - False Negative (phishing email slipped through—why is this the most dangerous mistake?)</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Accuracy:</strong> Typically <strong>95%–100%</strong> on the 42 unseen test emails.</li>
+              <li><strong>Cybersecurity Insight:</strong> A <strong>False Positive</strong> annoys an employee (safe email sent to spam), whereas a <strong>False Negative</strong> lets a real attack reach an inbox—so high <strong>Recall</strong> is critical!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step-card">
+          <span class="step-badge">Step 7 • Live Test</span>
+          <h3>Predict 3 Brand-New Incoming Emails</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 7 — Predict Unseen Emails</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as my Cybersecurity Mentor. Use our trained phishing model to predict whether these 3 brand-new incoming emails are Phishing or Legitimate, and show the confidence score (%) + top reason for each:
+
+Email A: word_count=75, num_links=4, has_attachment="Yes", attachment_type=".html", urgency_score=9, spf_dkim_pass="Fail", sender_domain_age_days=5
+Email B: word_count=260, num_links=1, has_attachment="No", attachment_type="No_Attachment", urgency_score=2, spf_dkim_pass="Pass", sender_domain_age_days=2400
+Email C: word_count=110, num_links=2, has_attachment="Yes", attachment_type=".pdf", urgency_score=7, spf_dkim_pass="Pass", sender_domain_age_days=35</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output</strong>
+            <p style="margin-bottom: 0;"><strong>Email A:</strong> Phishing (~98–100%). <strong>Email B:</strong> Legitimate (~98–100%). <strong>Email C:</strong> Borderline suspicious case (passes SPF/DKIM, but 35-day domain &amp; urgency 7)—great to see how the model weighs mixed evidence!</p>
+          </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <h2 id="lab1-troubleshoot">🛟 Troubleshooting, Follow-Up &amp; Correction Prompts</h2>
+        <p>Not sure what the AI meant—or caught it making a mistake? Copy and paste any of these follow-up prompts:</p>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up A — When You Don't Understand a Concept or Term</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Pause for a second! I am an absolute beginner and I didn't understand what you just explained about [paste the confusing term, e.g., "Stratified Split" or "Recall"].
+Please re-explain ONLY that part in 3 simple sentences using an everyday non-technical analogy.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up B — When the AI Skipped Outliers or Duplicates</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Hold on—look closely at your numbers. Did you remember to remove the duplicate rows and replace impossible outliers (like negative word_count, urgency_score = 99, or domain_age = 999999)?
+Please double-check the min/max values right now and fix anything that looks impossible before moving forward.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up C — When the AI Evaluated on Training Data (Cheating!)</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Wait—did you calculate that Accuracy score on the Training Set or the Testing Set?
+Remember, testing on the Training Set is like grading a student with the exact flashcards they memorized. Please verify you evaluated ONLY on the unseen 20% Testing Set and show the updated score.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up D — When the AI Dumps Too Much Python Code</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Please hide the raw Python code unless I ask for it. Act as my patient teacher and focus only on plain-English explanations, clear summary tables, and visual charts.</pre>
+        </div>
+
+        <div class="footer-nav">
+          <button class="btn btn-outline" onclick="switchSection('foundations')">← Back to Module 1</button>
+          <button class="btn btn-purple" onclick="switchSection('lab2')">Continue to Lab 2: Anomaly Clustering →</button>
+        </div>
+      </section>
+
+      <!-- ==================== LAB 2: CLUSTERING ==================== -->
+      <section id="lab2" class="section-view">
+        <div class="hero">
+          <div class="hero-meta">
+            <span class="pill purple">Lab 2 • Unsupervised Clustering</span>
+            <span class="pill green">No Python Needed</span>
+            <span class="pill">35–45 Minutes</span>
+          </div>
+          <h1>Lab 2: Uncovering Cyber Threats with Unsupervised Clustering</h1>
+          <p style="margin-bottom: 0;">In real Security Operations Centers (SOCs), attackers don't label their logins! You will clean 215 unlabeled login sessions, scale the numbers properly, and train K-Means Clustering to uncover brute-force and data-theft groups.</p>
+        </div>
+
+        <div class="callout purple">
+          <span class="callout-title">💡 Remember: One Step at a Time + Talk Back Anytime!</span>
+          Run Steps <strong>1 through 7</strong> sequentially. If the AI forgets to scale numbers, deletes real attackers by mistake, or uses confusing jargon, grab a prompt from <a href="#lab2-troubleshoot">Troubleshooting &amp; Correction Prompts</a> below!
+        </div>
+
+        <div class="card-grid">
+          <div class="card" style="border-top: 4px solid #7c3aed;">
+            <h3>🏢 1. The Business Problem</h3>
+            <ul style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>Company Context:</strong> <strong>CloudPulse Tech</strong> (global SaaS company with office staff and night-shift engineers) noticed unexplained bandwidth spikes and account lockouts.</li>
+              <li><strong>Why Static Rules Fail:</strong> Alerting on <em>"every login after 8 PM"</em> floods the SOC with false alarms from legitimate DevOps engineers, while quiet brute-force and data-theft sessions hide in the noise.</li>
+              <li><strong>Business Goal:</strong> Automatically group login sessions by behavior <strong>without pre-labeled tags</strong>, separating safe staff and night engineers from brute-force and data exfiltration.</li>
+            </ul>
+          </div>
+          <div class="card" style="border-top: 4px solid #d97706;">
+            <h3>🎬 2. The Scenario (Your Mission)</h3>
+            <ul style="margin-bottom: 0; font-size: 0.93rem;">
+              <li><strong>Your Role:</strong> <strong>Junior SOC Analyst</strong> on CloudPulse Tech's Threat Hunting Team.</li>
+              <li><strong>The Situation:</strong> You received <strong>215 unlabeled VPN &amp; identity session logs</strong>—no answer column exists! Plus, sensor glitches injected impossible values (<code>login_hour = 27</code>, <code>9,999,999 MB</code>).</li>
+              <li><strong>Your Mission:</strong> Clean sensor glitches while keeping real attacker clues, scale features fairly, run <strong>K-Means Clustering</strong>, and hand off a prioritized SOC threat list.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 0 -->
+        <div class="step-card">
+          <span class="step-badge">Step 0 • Get Your Data</span>
+          <h3>Choose Option A (Direct Download) or Option B (Generate with AI)</h3>
+          <p><strong>Option A (Recommended):</strong> Download the unlabeled login &amp; session dataset (<code>215</code> sessions, <code>10</code> columns):</p>
+          <p><a class="btn btn-purple" href="datasets/network_login_clustering_dataset.csv" download="network_login_clustering_dataset.csv">⬇️ Download network_login_clustering_dataset.csv</a></p>
+
+          <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+          <p><strong>Option B (Optional):</strong> Want Copilot or Gemini to generate a fresh unlabeled clustering dataset from scratch? Run this in a <em>separate chat</em>, save the CSV, then start a new chat for Step 1:</p>
+
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Optional Prompt — Generate Synthetic Clustering Dataset</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as a Senior Cybersecurity Data Engineer creating an unlabeled practice dataset for an absolute beginner learning Unsupervised Clustering.
+
+Tone &amp; Style: Clear, structured, beginner-friendly.
+
+Task:
+Generate a synthetic cybersecurity dataset of 210 login sessions in downloadable CSV format named "network_login_clustering_dataset.csv" with these exact 10 columns (and NO label/answer column):
+1. session_id (e.g., SES-5001)
+2. user_role (Analyst, Engineer, Finance, Executive, Contractor, HR, DevOps)
+3. login_hour (0 to 23)
+4. failed_attempts_before_success (integer)
+5. session_duration_sec (seconds)
+6. bytes_transferred_mb (megabytes)
+7. unique_ips_last_24h (integer)
+8. geo_distance_from_last_login_km (kilometers from previous login)
+9. mfa_verified (Yes or No)
+10. device_type (Windows, MacOS, Linux, Mobile)
+
+Hide 4 realistic behavioral groups inside the data (do NOT create a column naming them):
+- Group 1 (~90 rows): Normal office staff (login_hour 8–17, 0–2 failed logins, 5–120 MB, 1–2 IPs, 0–35 km).
+- Group 2 (~45 rows): Night/remote engineers (login_hour 20–3, 0–2 failed logins, 180–650 MB, 1–3 IPs, 5–120 km).
+- Group 3 (~40 rows): Brute-force attacks (12–38 failed logins, short duration 15–240 sec, 8–28 IPs, 1200–8500 km, mostly MFA No).
+- Group 4 (~30 rows): Suspected data exfiltration (late night hours, 2200–6800 MB uploaded, 4–12 IPs, 3500–11500 km).
+
+Important — Make it messy so I can practice preprocessing:
+- Add 5 exact duplicate rows.
+- Add 6–7 missing/blank cells across numeric and text columns.
+- Add inconsistent casing/naming (like "WIN-10", "windows", "mac", "LINUX", "Y", "N", lowercase roles).
+- Add 6–7 impossible sensor glitches (e.g., login_hour = 27 and -2, failed_attempts = -3, session_duration_sec = -45, bytes_transferred_mb = 9999999.0, geo_distance = -15.0, unique_ips = 0).
+
+Give me a direct download link for the CSV and briefly confirm the file is ready.</pre>
+          </div>
+        </div>
+
+        <!-- Step 1 -->
+        <div class="step-card">
+          <span class="step-badge">Step 1 • Explore</span>
+          <h3>Upload the CSV &amp; Spot What's Different</h3>
+          <p>Open a <strong>fresh chat</strong> in Copilot or Gemini, upload <code>network_login_clustering_dataset.csv</code>, and paste Prompt 1:</p>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 1 — Explore Unlabeled SOC Data</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as a patient Senior SOC (Security Operations Center) Data Scientist teaching an absolute beginner with zero coding or ML background.
+
+Tone &amp; Style: Warm, encouraging, plain English. Do NOT clean or cluster anything yet.
+
+Task:
+I just uploaded "network_login_clustering_dataset.csv". Please inspect it and tell me:
+1. How many rows (login sessions) and columns are in this file?
+2. Explain each column in a simple table (what it tracks in cybersecurity).
+3. Show the first 5 rows.
+4. Point out what is DIFFERENT about this dataset compared to a phishing dataset—specifically, is there any "Answer Key" (label) column telling us which logins are attacks?
+
+Wait for my next instruction.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <p style="margin-bottom: 0;"><code>215</code> rows × <code>10</code> columns, with <strong>NO answer/label column</strong>. Because nobody tagged the threats ahead of time, we must use <strong>Unsupervised Learning (Clustering)</strong> to discover hidden groups automatically.</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <span class="step-badge">Step 2 • Data Audit</span>
+          <h3>Separate Sensor Glitches from Real Cyberattacks!</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 2 — Audit Glitches vs. Real Threats</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your role as my patient SOC mentor. Do NOT modify the file yet—only inspect and report.
+
+Task:
+Check "network_login_clustering_dataset.csv" for data quality problems:
+1. Exact duplicate rows: How many are there?
+2. Missing (blank) values: Which columns have blanks and how many?
+3. Inconsistent text labels: List all unique values in "device_type", "mfa_verified", and "user_role".
+4. Numeric min/max audit: Show min and max for all numeric columns. Separate what you find into two clear lists:
+   - IMPOSSIBLE SENSOR GLITCHES (things that cannot happen in reality, like negative hours, hour 27, negative duration, or a 10-terabyte 9,999,999 MB glitch)
+   - REAL SUSPICIOUS BEHAVIORS (extreme values that ARE possible in a cyberattack, like 35 failed logins, 6,000 MB uploaded, or 8,000 km travel distance—so we do NOT accidentally delete real attackers!).
+
+Explain in 2 simple sentences why telling glitches apart from real cyber threats is so important. Wait for my next step.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; Beginner Trap Avoided</strong>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Glitches to fix:</strong> <code>5</code> duplicates, <code>7</code> blanks, inconsistent text (<code>WIN-10</code>, <code>mac</code>, <code>LINUX</code>), and impossible glitches: <code>login_hour = -2 / 27</code>, <code>failed_attempts = -3</code>, <code>session_duration_sec = -45</code>, <code>bytes_transferred_mb = 9,999,999</code>, <code>geo_distance = -15</code>, <code>unique_ips = 0</code>.</li>
+              <li><strong>Real attacks to KEEP:</strong> <code>38</code> failed logins, <code>6,800 MB</code> uploaded, <code>10,900 km</code> travel—never delete these!</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <span class="step-badge">Step 3 • Preprocessing Part 1</span>
+          <h3>Clean Glitches Safely (Protect Attack Signals)</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 3 — Clean Glitches &amp; Standardize Categories</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your mentor role and clean the dataset step by step using these exact rules:
+
+1. Remove exact duplicate rows.
+2. Standardize text columns:
+   - device_type: map "windows", "WIN-10" -&gt; "Windows"; "mac" -&gt; "MacOS"; "LINUX" -&gt; "Linux" (keep clean capitalization: Windows, MacOS, Linux, Mobile).
+   - mfa_verified: standardize to "Yes" or "No" (e.g., "yes" -&gt; "Yes", "N" -&gt; "No").
+   - user_role: standardize capitalization (e.g., Title Case, keeping "HR" and "DevOps" uppercase properly).
+3. Replace ONLY impossible sensor glitches with missing (NaN), while KEEPING real high numbers (like 38 failed attempts or 6,800 MB):
+   - login_hour: keep 0 to 23 only
+   - failed_attempts_before_success: keep &gt;= 0
+   - session_duration_sec: keep &gt; 0
+   - bytes_transferred_mb: keep between 0 and 100,000 MB (removes only the 9,999,999 glitch)
+   - geo_distance_from_last_login_km: keep &gt;= 0
+   - unique_ips_last_24h: keep &gt;= 1
+4. Fill missing numeric values with the column's median, and missing "mfa_verified" with its most common value (mode).
+
+Show me:
+- Before vs. After row count (should be 210 clean rows).
+- New min/max table proving glitches are gone AND real high attack numbers (like max failed_attempts ~38 and max bytes ~6,800 MB) are still safely inside the data!</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output</strong>
+            <p style="margin-bottom: 0;"><strong>210 clean rows</strong>, 0 blanks, clean device/MFA labels, and max <code>failed_attempts = 38</code> / max <code>bytes = ~6,800 MB</code> safely preserved.</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card">
+          <span class="step-badge">Step 4 • Preprocessing Part 2</span>
+          <h3>Feature Engineering &amp; Feature Scaling (Why Scaling Matters!)</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 4 — Create Night Feature &amp; Scale Numbers</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your patient mentor role. Explain everything in simple everyday terms.
+
+Before clustering, let's prepare our numeric features properly:
+1. Drop "session_id" (just an ID tag, not a behavior).
+2. Create one simple helper column called "is_night_login" (1 if login_hour is between 20 and 23 OR between 0 and 4, otherwise 0) so late-night logins like 23:00 and 01:00 are recognized as the same night-shift window.
+3. Select our numeric clustering features:
+   - is_night_login, failed_attempts_before_success, session_duration_sec, bytes_transferred_mb, unique_ips_last_24h, geo_distance_from_last_login_km
+4. Apply Feature Scaling (Standardization / StandardScaler) so every column is on the same fair scale (mean = 0, standard deviation = 1).
+
+Show me:
+- A before-vs-after preview (just 3 rows) showing how the numbers look after scaling.
+- A super simple everyday analogy explaining WHY scaling is required before clustering (e.g., comparing kilometers vs. pennies).
+
+Do NOT run clustering yet—wait for my next prompt.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Output &amp; How to Understand It</strong>
+            <p style="margin-bottom: 0;">Without scaling, <code>session_duration_sec</code> (up to <code>20,000+</code>) would bully <code>failed_attempts</code> (<code>0–38</code>). Scaling puts every behavior on the exact same yardstick (~<code>-2</code> to <code>+3</code>) so every clue gets a fair voice.</p>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step-card">
+          <span class="step-badge">Step 5 • Train Clustering</span>
+          <h3>Find the Best Number of Clusters &amp; Run K-Means</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 5 — Test k=2..6 &amp; Train K-Means (k=4)</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Stay in your mentor role and keep explanations beginner-friendly.
+
+Now let's run K-Means Clustering on our SCALED features:
+1. Test different numbers of clusters (k = 2, 3, 4, 5, 6) and show a simple table or chart of the Silhouette Score (and/or Elbow curve). Explain in 2 plain sentences what Silhouette Score means ("higher = cleaner, tighter groups").
+2. Train the final K-Means model with k = 4 clusters (random_state=42) and attach the resulting "cluster" number (0, 1, 2, 3) back onto our clean 210-row dataset.
+3. Create a clear scatter plot (for example: Failed Logins vs. Data Transferred MB, colored by cluster) so I can visually see the groups!
+
+Wait for my next step to name and interpret what each cluster means.</pre>
+          </div>
+          <div class="diagram-frame">
+            <img src="images/lab2_clustering_patterns.png" alt="Lab 2 4 discovered clusters in scatter plots" />
+            <div class="diagram-caption">Expected visual outcome: 4 cleanly separated behavior groups emerge without any labels!</div>
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="step-card">
+          <span class="step-badge">Step 6 • Interpret Clusters</span>
+          <h3>Turn Cluster Numbers Into Cybersecurity Threat Profiles</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 6 — Profile &amp; Name the 4 Clusters</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Act as my Senior SOC Lead mentor. Remember, K-Means only gave us generic numbers (Cluster 0, 1, 2, 3). Let's figure out WHO is inside each cluster!
+
+Task:
+1. Group our clean 210 rows by "cluster" and show a summary table with:
+   - How many sessions are in each cluster
+   - The AVERAGE of: login_hour (and % night logins), failed_attempts_before_success, session_duration_sec, bytes_transferred_mb, unique_ips_last_24h, geo_distance_from_last_login_km, and % mfa_verified = "Yes".
+2. Based on those averages, give each cluster a clear Cybersecurity Persona Name and Risk Level (Low, Medium-Watch, High, or Critical), such as:
+   - Normal Office-Hours Staff
+   - Night / Remote Engineers
+   - Brute-Force / Credential Stuffing Attacks
+   - Suspected Data Exfiltration (Compromised Account)
+3. Explain in simple words how a SOC analyst would respond differently to each of the 4 groups.</pre>
+          </div>
+          <div class="sub-block">
+            <strong class="sub-title">✅ Expected Cluster Profiles (Order of Cluster IDs May Vary)</strong>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Typical Profile</th>
+                    <th>Approx. Size</th>
+                    <th>Avg Failed Logins</th>
+                    <th>Avg Data (MB)</th>
+                    <th>Avg Geo Distance</th>
+                    <th>SOC Persona &amp; Risk</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Office hours, low data</td>
+                    <td>~90–95</td>
+                    <td><code>~0.3</code></td>
+                    <td><code>~60 MB</code></td>
+                    <td><code>~18 km</code></td>
+                    <td>🟢 <strong>Normal Office Staff</strong> (Low)</td>
+                  </tr>
+                  <tr>
+                    <td>Late night, moderate data</td>
+                    <td>~42–45</td>
+                    <td><code>~0.4</code></td>
+                    <td><code>~440 MB</code></td>
+                    <td><code>~60 km</code></td>
+                    <td>🟡 <strong>Night Engineers</strong> (Medium-Watch)</td>
+                  </tr>
+                  <tr>
+                    <td>Many failed logins, short, many IPs</td>
+                    <td>~37–40</td>
+                    <td><code>~25</code></td>
+                    <td><code>~10 MB</code></td>
+                    <td><code>~4,800 km</code></td>
+                    <td>🟠 <strong>Brute-Force Attacks</strong> (High)</td>
+                  </tr>
+                  <tr>
+                    <td>Late night, huge upload, far geo</td>
+                    <td>~29–30</td>
+                    <td><code>~5</code></td>
+                    <td><code>~4,380 MB</code></td>
+                    <td><code>~7,500 km</code></td>
+                    <td>🔴 <strong>Suspected Data Exfiltration</strong> (Critical)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 7 -->
+        <div class="step-card">
+          <span class="step-badge">Step 7 • Triage</span>
+          <h3>Flag the Top Suspicious Sessions for Action</h3>
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span>Prompt 7 — Actionable SOC Triage &amp; Shift Summary</span>
+              <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+            </div>
+            <pre class="prompt-body">Staying in your SOC mentor role, show me the Top 5 highest-risk sessions from the "Suspected Data Exfiltration" cluster and Top 5 from the "Brute-Force" cluster (include session_id, user_role, failed_attempts_before_success, bytes_transferred_mb, geo_distance_from_last_login_km, and mfa_verified).
+
+Write a short 3-bullet "Shift Handoff Summary" I could send to my cybersecurity manager explaining what our clustering model uncovered today.</pre>
+          </div>
+        </div>
+
+        <!-- Troubleshooting -->
+        <h2 id="lab2-troubleshoot">🛟 Troubleshooting, Follow-Up &amp; Correction Prompts</h2>
+        <p>Notice something weird in the clusters, or didn't understand a metric? Copy and paste any of these follow-ups:</p>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up A — When the AI Forgot Feature Scaling</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Wait—did you scale the numeric features using StandardScaler before running K-Means?
+If you clustered the raw unscaled numbers, "session_duration_sec" (up to 20,000) will dominate "failed_attempts" (0 to 38). Please re-run Step 4 with StandardScaler first, then re-cluster and show me how much cleaner the 4 groups become!</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up B — When the AI Deleted Real Attackers During Cleaning</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Hold on! Look at the max value of "bytes_transferred_mb" and "failed_attempts_before_success" after your cleaning step.
+Did you accidentally remove rows with 30+ failed logins or 4,000+ MB transferred as "outliers"? Those are real cyberattacks, NOT sensor glitches! Keep all bytes &lt;= 100,000 MB and all failed_attempts &gt;= 0, and re-run.</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up C — When Night Engineers &amp; Normal Staff Got Merged</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Look at the cluster summary—it looks like Night Engineers (login_hour 20–03) got mixed up because 23:00 and 01:00 look numerically far apart (23 vs 1).
+Did you create the "is_night_login" helper column (1 for hours 20–23 or 0–4, else 0) before scaling and clustering? Please add that feature and re-run K-Means so night-shift behavior groups cleanly!</pre>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-header">
+            <span>Follow-Up D — When You Don't Understand a Metric or Chart</span>
+            <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
+          </div>
+          <pre class="prompt-body">Pause! I'm an absolute beginner and I don't understand what [e.g., "Silhouette Score = 0.58" or "Standard Deviation = 1"] means here.
+Please explain it in 3 plain-English sentences with zero math symbols, using a simple everyday example.</pre>
+        </div>
+
+        <div class="footer-nav">
+          <button class="btn btn-outline" onclick="switchSection('lab1')">← Back to Lab 1</button>
+          <button class="btn btn-primary" onclick="switchSection('home')">🏠 Course Home</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    function switchSection(targetId) {
+      document.querySelectorAll(".section-view").forEach(function (el) {
+        el.classList.remove("active");
+      });
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-target") === targetId);
+      });
+      var target = document.getElementById(targetId);
+      if (target) {
+        target.classList.add("active");
+        window.location.hash = targetId;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      document.getElementById("sidebar").classList.remove("open");
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function copyPrompt(button) {
+      var pre = button.closest(".prompt-box").querySelector(".prompt-body");
+      var text = pre.innerText || pre.textContent;
+
+      function markCopied() {
+        var original = button.textContent;
+        button.textContent = "✓ Copied!";
+        button.classList.add("copied");
+        setTimeout(function () {
+          button.textContent = original;
+          button.classList.remove("copied");
+        }, 1800);
+      }
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+          fallbackCopy(text);
+          markCopied();
+        });
+      } else {
+        fallbackCopy(text);
+        markCopied();
+      }
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      var hash = window.location.hash.replace("#", "");
+      if (hash && ["home", "foundations", "lab1", "lab2"].indexOf(hash) !== -1) {
+        switchSection(hash);
+      }
+    });
+  </script>
+</body>
+</html>

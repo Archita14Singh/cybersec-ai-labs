@@ -1,0 +1,216 @@
+email_id,received_timestamp,sender_domain,subject_line,word_count,num_links,has_attachment,attachment_type,urgency_score,spf_dkim_pass,sender_domain_age_days,label
+EML-1042,2026-10-25 10:29:26,atlassian.net,Your GitHub pull request was merged,447,1,Yes,.pdf,4,pass,495,Legitimate
+EML-1047,2026-10-06 06:13:04,docusign-view-document.co,Wire Transfer Approval Needed Immediately (Confidential),129,3,Yes,.xlsm,6,Fail,27,Phishing
+EML-1034,2026-10-27 22:22:19,it-helpdesk-passwordreset.info,HR Notice: Mandatory salary adjustment form - Click to sign,51,4,Yes,.xlsm,8,Fail,5,Phish
+EML-1127,2026-10-15 10:30:28,secure-login-auth365.xyz,Your Microsoft 365 account has been suspended,196,1,Yes,.exe,6,Fail,29,Phishing
+EML-1183,2026-10-13 20:52:22,payroll-notifications.com,Project Phoenix Sprint Review Agenda,101,0,Yes,.xlsx,1,Pass,999999,Legitimate
+EML-1001,10/02/2026 07:17 AM,github.com,Updated Holiday Calendar for 2026,457,0,Yes,.xlsx,5,Pass,3906,Legitimate
+EML-1101,2026-10-29 21:41:06,zoom.us,Zoom recording available: Design Sync,288,2,No,No_Attachment,1,Pass,2229,Legitimate
+EML-1050,2026-10-22 20:46:10,banking-alert-verify.top,FINAL NOTICE: Invoice #99812 overdue - Immediate payment needed,204,3,Yes,.xlsm,10,Fail,2,Phishing
+EML-1097,2026-10-27 01:23:05,slack.com,Weekly Engineering Standup Notes,215,1,Yes,.pdf,3,Pass,2597,Legitimate
+EML-1072,2026-10-05 01:14:41,corp-hr-update-urgent.org,Your Microsoft 365 account has been suspended,81,1,Yes,.html,8,Fail,53,Phishing
+EML-1177,2026-10-27 07:55:44,company-corp.com,Zoom recording available: Design Sync,322,0,Yes,.xlsx,5,Pass,870,Legitimate
+EML-1108,2026-10-04 23:45:58,banking-alert-verify.top,Action Required: Unusual login attempt detected!,65,2,Yes,.html,6,Fail,40,Phishing
+EML-1198,2026-10-26 17:46:01,docusign-view-document.co,Your Microsoft 365 account has been suspended,45,4,Yes,.exe,6,Fail,23,Phishing
+EML-1123,2026-10-11 13:51:39,banking-alert-verify.top,Claim your Q4 employee bonus before 5 PM today,67,3,No,No_Attachment,7,Fail,26,Phishing
+EML-1192,2026-10-09 18:19:37,support-account-locked.ru,URGENT: Your password expires in 2 hours - Verify Now,111,4,Yes,.pdf,7,Fail,8,Phishing
+EML-1017,2026-10-19 15:00:04,company-corp.com,Your GitHub pull request was merged,114,2,No,No_Attachment,1,Pass,2731,Legitimate
+EML-1184,2026-10-24 23:13:12,salesforce.com,Project Phoenix Sprint Review Agenda,367,1,No,No_Attachment,1,Pass,5257,Legitimate
+EML-1006,2026-10-16 04:53:23,corp-hr-update-urgent.org,Claim your Q4 employee bonus before 5 PM today,135,2,Yes,.zip,6,Fail,11,Phishing
+EML-1077,10/03/2026 06:16 PM,paypa1-verify-account.net,Wire Transfer Approval Needed Immediately (Confidential),176,5,No,No_Attachment,10,Fail,4,Phishing
+EML-1193,2026-10-06 20:43:32,secure-login-auth365.xyz,Action Required: Unusual login attempt detected!,208,7,Yes,.zip,8,Fail,15,Phishing
+EML-1172,10/25/2026 08:23 PM,slack.com,Weekly Engineering Standup Notes,371,1,No,No_Attachment,5,pass,3614,Legitimate
+EML-1024,2026-10-22 15:25:07,atlassian.net,Your GitHub pull request was merged,376,1,Yes,.docx,1,Pass,5231,Legitimate
+EML-1065,2026-10-10 15:23:11,microsoft.com,Weekly Engineering Standup Notes,442,1,No,No_Attachment,1,Fail,4983,Legitimate
+EML-1194,2026-10-16 12:29:47,atlassian.net,Monthly Cloud Cost Summary Report,292,1,Yes,.pdf,5,Pass,2239,Legitimate
+EML-1202,2026-10-13 15:15:29,invoice-billing-dept.biz,FINAL NOTICE: Invoice #99812 overdue - Immediate payment needed,115,2,Yes,.pdf,6,Fail,43,Phishing
+EML-1014,2026-10-26 17:15:03,github.com,Zoom recording available: Design Sync,120,0,Yes,.pdf,1,Fail,4813,Legitimate
+EML-1166,2026-10-22 01:18:41,microsoft.com,Approved Travel Expense Receipt #4412,205,2,Yes,.xlsx,4,Pass,1047,SAFE
+EML-1200,2026-10-29 20:28:55,docusign-view-document.co,Wire Transfer Approval Needed Immediately (Confidential),65,4,Yes,.pdf,10,Fail,56,Phishing
+EML-1100,2026-10-30 01:08:24,banking-alert-verify.top,Claim your Q4 employee bonus before 5 PM today,216,7,Yes,.pdf,10,Fail,48,Phishing
+EML-1039,10/29/2026 01:39 PM,microsoft.com,Lunch and Learn: Intro to Security,360,2,No,No_Attachment,3,Pass,5201,Legitimate
+EML-1058,10/18/2026 04:17 AM,hr-bonus-claim-now.click,DocuSign: Urgent Contract Signature Required,164,3,Yes,.pdf,10,Fail,55,Phishing
+EML-1138,2026-10-15 17:49:24,salesforce.com,Team Offsite Poll - Vote by Friday,294,3,No,No_Attachment,5,Pass,2498,Legitimate
+EML-1188,2026-10-07 07:55:59,microsoft.com,Weekly Engineering Standup Notes,84,0,Yes,.docx,1,Neutral,3194,Legitimate
+EML-1186,2026-10-18 13:26:41,banking-alert-verify.top,DocuSign: Urgent Contract Signature Required,211,2,Yes,.zip,8,Fail,4,Phishing
+EML-1021,2026-10-03 15:10:26,zoom.us,Approved Travel Expense Receipt #4412,189,2,No,No_Attachment,2,Pass,3648,Legitimate
+EML-1205,2026-10-27 18:15:19,payroll-notifications.com,Team Offsite Poll - Vote by Friday,193,1,No,No_Attachment,1,Pass,5296,Legitimate
+EML-1173,2026-10-26 01:17:52,atlassian.net,Zoom recording available: Design Sync,140,0,No,No_Attachment,4,Pass,3227,Legitimate
+EML-1062,2026-10-08 20:44:15,secure-login-auth365.xyz,IT Helpdesk: Mandatory VPN update attached,139,3,Yes,.exe,8,Fail,48,Phishing
+EML-1015,2026-10-06 05:30:35,payroll-notifications.com,Project Phoenix Sprint Review Agenda,350,2,Yes,.pdf,2,Neutral,2097,Legitimate
+EML-1078,2026-10-13 03:48:31,banking-alert-verify.top,URGENT: Your password expires in 2 hours - Verify Now,97,2,Yes,.html,8,fail,45,Phishing
+EML-1007,2026-10-08 13:29:24,microsoft.com,Team Offsite Poll - Vote by Friday,192,1,No,No_Attachment,2,Pass,3034,Legitimate
+EML-1136,2026-10-06 03:24:09,payroll-notifications.com,Updated Holiday Calendar for 2026,434,2,No,No_Attachment,4,Pass,3434,Legitimate
+EML-1069,2026-10-19 21:19:36,support-account-locked.ru,URGENT: Your password expires in 2 hours - Verify Now,201,999,No,No_Attachment,7,Fail,17,Phishing
+EML-1119,2026-10-08 00:07:22,docusign-view-document.co,Action Required: Unusual login attempt detected!,117,4,Yes,.exe,9,Fail,20,phishing
+EML-1133,2026-10-24 05:25:08,atlassian.net,Q3 Benefits Enrollment Reminder,238,1,Yes,.xlsx,3,pass,4762,Legitimate
+EML-1045,2026-10-28 01:28:57,payroll-notifications.com,Approved Travel Expense Receipt #4412,48500,0,No,No_Attachment,3,Pass,4720,Legitimate
+EML-1157,2026-10-20 17:44:58,banking-alert-verify.top,HR Notice: Mandatory salary adjustment form - Click to sign,76,1,No,No_Attachment,9,Fail,46,Phishing
+EML-1112,2026-10-05 07:47:23,corp-hr-update-urgent.org,Security Alert: Confirm your MFA device or lose access,60,3,Yes,.exe,10,Fail,8,Phishing
+EML-1199,2026-10-18 09:59:57,hr-portal.company-corp.com,Approved Travel Expense Receipt #4412,96,0,No,No_Attachment,2,Pass,3893,
+EML-1086,2026-10-23 20:41:05,invoice-billing-dept.biz,Security Alert: Confirm your MFA device or lose access,142,7,Yes,.pdf,9,Neutral,3,Phishing
+EML-1089,2026-10-04 03:55:24,support-account-locked.ru,HR Notice: Mandatory salary adjustment form - Click to sign,172,7,Yes,.html,7,Fail,17,Phishing
+EML-1075,2026-10-25 13:30:33,zoom.us,Project Phoenix Sprint Review Agenda,172,3,Yes,.pdf,4,Neutral,4300,SAFE
+EML-1170,2026-10-29 17:31:01,paypa1-verify-account.net,Wire Transfer Approval Needed Immediately (Confidential),174,3,Yes,.html,7,Fail,4,Phishing
+EML-1122,2026-10-15 10:55:20,support-account-locked.ru,Wire Transfer Approval Needed Immediately (Confidential),191,3,Yes,.pdf,9,Fail,26,Phishing
+EML-1055,2026-10-05 02:01:59,microsoft.com,Zoom recording available: Design Sync,426,2,Yes,.pdf,4,Neutral,2074,Legitimate
+EML-1054,2026-10-07 22:44:16,google.com,Updated Holiday Calendar for 2026,390,1,Yes,.xlsx,1,Pass,1791,Legitimate
+EML-1110,2026-10-22 01:46:55,github.com,Lunch and Learn: Intro to Security,311,2,Yes,.pdf,99,Pass,3716,Legitimate
+EML-1143,2026-10-04 17:15:19,hr-portal.company-corp.com,Weekly Engineering Standup Notes,202,1,Yes,.docx,4,Pass,4544,Legitimate
+EML-1037,2026-10-23 21:00:33,hr-bonus-claim-now.click,HR Notice: Mandatory salary adjustment form - Click to sign,138,3,Yes,.pdf,8,Fail,43,Phishing
+EML-1104,2026-10-28 01:13:37,it-helpdesk-passwordreset.info,HR Notice: Mandatory salary adjustment form - Click to sign,129,4,Yes,.exe,6,Fail,10,Phishing
+EML-1189,2026-10-22 01:33:31,corp-hr-update-urgent.org,Security Alert: Confirm your MFA device or lose access,164,2,No,No_Attachment,8,Fail,30,Phishing
+EML-1094,2026-10-30 04:41:02,microsoft.com,Approved Travel Expense Receipt #4412,97,1,Yes,.xlsx,2,Pass,2867,Legitimate
+EML-1151,2026-10-04 07:27:05,docusign-view-document.co,IT Helpdesk: Mandatory VPN update attached,91,3,Yes,.zip,6,Fail,43,Phishing
+EML-1114,2026-10-08 11:22:54,salesforce.com,Monthly Cloud Cost Summary Report,138,2,Yes,.docx,2,Pass,5045,Legitimate
+EML-1019,2026-10-12 21:26:29,company-corp.com,Q3 Benefits Enrollment Reminder,111,1,No,No_Attachment,1,Pass,2008,Legitimate
+EML-1027,2026-10-16 01:45:19,support-account-locked.ru,Security Alert: Confirm your MFA device or lose access,47,4,Yes,.exe,8,Pass,7,Phishing
+EML-1148,2026-10-25 22:02:18,it-helpdesk-passwordreset.info,URGENT: Your password expires in 2 hours - Verify Now,96,5,Yes,.zip,8,Fail,53,Phishing
+EML-1041,2026-10-22 03:21:05,github.com,Project Phoenix Sprint Review Agenda,195,2,No,No_Attachment,1,Pass,4342,Legitimate
+EML-1023,2026-10-11 09:03:37,banking-alert-verify.top,Security Alert: Confirm your MFA device or lose access,180,2,Yes,.exe,6,Neutral,5,Phishing
+EML-1099,2026-10-21 22:58:44,microsoft.com,Lunch and Learn: Intro to Security,139,0,No,No_Attachment,3,Fail,1401,Legitimate
+EML-1070,2026-10-06 15:11:35,hr-portal.company-corp.com,Updated Holiday Calendar for 2026,81,1,Yes,.xlsx,5,Pass,717,Legitimate
+EML-1152,2026-10-16 03:45:27,corp-hr-update-urgent.org,DocuSign: Urgent Contract Signature Required,134,3,Yes,.pdf,8,Fail,28,Phishing
+EML-1010,2026-10-28 11:09:40,payroll-notifications.com,Lunch and Learn: Intro to Security,385,0,Yes,.pdf,5,Fail,4784,Legitimate
+EML-1203,2026-10-25 08:15:13,paypa1-verify-account.net,Action Required: Unusual login attempt detected!,197,1,Yes,.exe,6,Fail,3,Phishing
+EML-1116,2026-10-10 18:22:00,payroll-notifications.com,Updated Holiday Calendar for 2026,369,1,No,No_Attachment,2,Pass,701,Legitimate
+EML-1209,2026-10-28 19:05:34,github.com,Weekly Engineering Standup Notes,217,0,Yes,.docx,5,Pass,1046,Legitimate
+EML-1181,2026-10-12 01:22:43,microsoft.com,Zoom recording available: Design Sync,327,0,No,No_Attachment,3,Pass,2292,Legitimate
+EML-1176,2026-10-18 00:34:31,atlassian.net,Project Phoenix Sprint Review Agenda,323,2,No,No_Attachment,3,Pass,3862,Legitimate
+EML-1030,2026-10-09 13:47:28,salesforce.com,Lunch and Learn: Intro to Security,,0,No,No_Attachment,2,Pass,3474,Legitimate
+EML-1006,2026-10-16 04:53:23,corp-hr-update-urgent.org,Claim your Q4 employee bonus before 5 PM today,135,2,Yes,.zip,6,Fail,11,Phishing
+EML-1206,2026-10-30 13:40:43,slack.com,Team Offsite Poll - Vote by Friday,333,0,No,No_Attachment,4,Pass,3061,Legitimate
+EML-1162,2026-10-19 13:49:08,slack.com,Team Offsite Poll - Vote by Friday,108,2,Yes,.docx,2,Pass,1776,Legitimate
+EML-1109,2026-10-19 06:20:24,atlassian.net,Team Offsite Poll - Vote by Friday,230,1,Yes,.docx,4,Pass,1387,Legitimate
+EML-1043,2026-10-28 11:49:27,github.com,Updated Holiday Calendar for 2026,436,1,No,No_Attachment,5,Pass,1444,Legitimate
+EML-1083,2026-10-19 01:24:29,invoice-billing-dept.biz,HR Notice: Mandatory salary adjustment form - Click to sign,106,3,Yes,.html,9,Fail,48,Phishing
+EML-1147,2026-10-05 09:22:34,google.com,Updated Holiday Calendar for 2026,478,1,Yes,.xlsx,4,Pass,1554,Legitimate
+EML-1064,2026-10-23 13:12:13,zoom.us,Project Phoenix Sprint Review Agenda,450,1,Yes,.docx,,Pass,1273,Legitimate
+EML-1103,2026-10-27 22:05:42,github.com,Zoom recording available: Design Sync,90,0,No,No_Attachment,2,Fail,5075,Legitimate
+EML-1022,2026-10-26 22:18:27,hr-bonus-claim-now.click,DocuSign: Urgent Contract Signature Required,84,2,Yes,.html,6,Fail,35,Phishing
+EML-1160,2026-10-27 01:08:39,paypa1-verify-account.net,Action Required: Unusual login attempt detected!,124,2,Yes,.pdf,9,Fail,-99,Phishing
+EML-1201,2026-10-07 01:25:33,corp-hr-update-urgent.org,HR Notice: Mandatory salary adjustment form - Click to sign,45,4,Yes,.zip,9,Fail,35,Phishing
+EML-1008,2026-10-03 14:58:36,invoice-billing-dept.biz,HR Notice: Mandatory salary adjustment form - Click to sign,212,3,Y,.pdf,9,Fail,9,Phishing
+EML-1061,2026-10-03 15:46:26,zoom.us,Team Offsite Poll - Vote by Friday,468,0,Yes,.pdf,4,Pass,591,Legitimate
+EML-1134,10/22/2026 09:32 PM,micros0ft-security-alert.com,Claim your Q4 employee bonus before 5 PM today,124,2,Yes,.html,8,Pass,32,Phishing
+EML-1144,2026-10-02 04:32:36,github.com,Updated Holiday Calendar for 2026,229,1,Yes,.docx,3,Pass,3862,Legitimate
+EML-1049,2026-10-27 21:34:47,salesforce.com,Zoom recording available: Design Sync,192,1,Y,No_Attachment,4,Pass,3635,Legitimate
+EML-1178,2026-10-07 00:40:46,atlassian.net,Lunch and Learn: Intro to Security,155,2,No,No_Attachment,1,Pass,1350,
+EML-1196,2026-10-19 00:12:36,hr-bonus-claim-now.click,FINAL NOTICE: Invoice #99812 overdue - Immediate payment needed,87,2,Yes,.exe,9,Fail,14,Phishing
+EML-1208,2026-10-30 09:35:26,slack.com,Team Offsite Poll - Vote by Friday,351,0,No,No_Attachment,3,Pass,1097,Legitimate
+EML-1179,2026-10-15 18:26:09,docusign-view-document.co,HR Notice: Mandatory salary adjustment form - Click to sign,150,3,Yes,.exe,9,Neutral,48,Phishing
+EML-1115,10/28/2026 03:39 AM,salesforce.com,Weekly Engineering Standup Notes,391,2,Yes,.xlsx,3,Pass,2688,Legitimate
+EML-1084,2026-10-30 20:24:42,corp-hr-update-urgent.org,DocuSign: Urgent Contract Signature Required,54,1,no,.exe,8,Neutral,56,Phishing
+EML-1113,2026-10-29 05:48:27,micros0ft-security-alert.com,Your Microsoft 365 account has been suspended,198,2,No,No_Attachment,10,Fail,10,Phishing
+EML-1088,2026-10-02 18:50:03,microsoft.com,Monthly Cloud Cost Summary Report,271,-2,No,No_Attachment,5,Pass,1925,Legitimate
+EML-1187,2026-10-04 04:36:14,salesforce.com,Weekly Engineering Standup Notes,169,1,No,No_Attachment,1,Fail,3702,Legitimate
+EML-1029,2026-10-28 16:32:31,microsoft.com,Weekly Engineering Standup Notes,127,1,No,No_Attachment,1,Pass,1521,Legitimate
+EML-1090,2026-10-22 08:57:51,banking-alert-verify.top,Your Microsoft 365 account has been suspended,218,3,No,No_Attachment,9,Pass,38,Phishing
+EML-1032,2026-10-29 21:39:47,payroll-notifications.com,Your GitHub pull request was merged,163,3,No,No_Attachment,4,Pass,3171,Legitimate
+EML-1073,2026-10-10 22:07:29,microsoft.com,Lunch and Learn: Intro to Security,219,1,Yes,.pdf,4,Pass,776,Legitimate
+EML-1180,2026-10-23 12:33:13,salesforce.com,Monthly Cloud Cost Summary Report,419,1,Yes,.pdf,3,Neutral,4215,Legitimate
+EML-1052,2026-10-09 21:16:53,hr-portal.company-corp.com,Approved Travel Expense Receipt #4412,89,1,No,No_Attachment,3,Pass,1012,Legitimate
+EML-1161,2026-10-19 10:08:20,paypa1-verify-account.net,DocuSign: Urgent Contract Signature Required,164,4,Yes,.zip,7,Neutral,50,Phishing
+EML-1011,2026-10-18 08:43:46,paypa1-verify-account.net,Security Alert: Confirm your MFA device or lose access,113,4,Yes,.zip,6,Fail,11,Phishing
+EML-1182,2026-10-10 17:45:13,zoom.us,Monthly Cloud Cost Summary Report,325,0,Yes,.xlsx,3,Pass,5147,Legitimate
+EML-1102,2026-10-08 19:06:43,invoice-billing-dept.biz,Security Alert: Confirm your MFA device or lose access,210,2,Yes,.xlsm,8,Fail,8,Phishing
+EML-1035,2026-10-09 19:41:32,slack.com,Team Offsite Poll - Vote by Friday,249,2,No,No_Attachment,3,Pass,2624,Legitimate
+EML-1131,2026-10-12 17:24:26,invoice-billing-dept.biz,IT Helpdesk: Mandatory VPN update attached,58,4,Yes,.pdf,8,Fail,7,Phishing
+EML-1105,2026-10-18 16:51:11,hr-portal.company-corp.com,Weekly Engineering Standup Notes,147,0,no,No_Attachment,5,Pass,1877,Legitimate
+EML-1033,2026-10-15 05:55:47,github.com,Project Phoenix Sprint Review Agenda,161,2,No,No_Attachment,4,Pass,4305,Legitimate
+EML-1175,2026-10-06 03:57:32,payroll-notifications.com,Monthly Cloud Cost Summary Report,393,0,Yes,.pdf,5,Pass,2901,Legitimate
+EML-1080,2026-10-05 04:53:09,banking-alert-verify.top,Your Microsoft 365 account has been suspended,175,4,Yes,.xlsm,9,Pass,16,Phishing
+EML-1025,2026-10-11 16:13:42,google.com,Your GitHub pull request was merged,215,0,Yes,.xlsx,3,Pass,1044,Legitimate
+EML-1031,2026-10-05 21:08:02,microsoft.com,Monthly Cloud Cost Summary Report,100,2,No,No_Attachment,2,Pass,3347,Legitimate
+EML-1156,2026-10-04 08:47:11,banking-alert-verify.top,Security Alert: Confirm your MFA device or lose access,144,7,FALSE,No_Attachment,8,Neutral,46,Phishing
+EML-1068,2026-10-03 15:07:35,slack.com,Zoom recording available: Design Sync,385,2,No,No_Attachment,5,Pass,4076,Legitimate
+EML-1155,2026-10-22 22:23:23,zoom.us,Q3 Benefits Enrollment Reminder,373,0,No,No_Attachment,4,Pass,2733,Legitimate
+EML-1174,2026-10-12 12:12:38,salesforce.com,Lunch and Learn: Intro to Security,336,0,No,No_Attachment,2,Pass,4330,Legitimate
+EML-1028,2026-10-05 16:07:56,hr-portal.company-corp.com,Team Offsite Poll - Vote by Friday,159,0,Yes,.docx,2,Pass,2117,Legitimate
+EML-1046,2026-10-08 16:28:04,microsoft.com,Your GitHub pull request was merged,219,0,Yes,.docx,1,Pass,2344,Legitimate
+EML-1111,2026-10-04 18:27:20,secure-login-auth365.xyz,Claim your Q4 employee bonus before 5 PM today,84,4,Yes,.xlsm,6,Fail,6,Phishing
+EML-1129,2026-10-02 22:58:51,atlassian.net,Your GitHub pull request was merged,244,1,Yes,.docx,2,Neutral,4140,Legitimate
+EML-1158,2026-10-04 05:54:20,invoice-billing-dept.biz,Action Required: Unusual login attempt detected!,185,3,Yes,.zip,7,Neutral,60,Phishing
+EML-1074,2026-10-24 18:38:16,company-corp.com,Q3 Benefits Enrollment Reminder,197,3,Yes,.docx,5,Neutral,2657,Legitimate
+EML-1071,2026-10-23 17:44:55,banking-alert-verify.top,Action Required: Unusual login attempt detected!,220,2,Yes,.zip,10,Fail,60,Phishing
+EML-1163,2026-10-23 15:22:33,secure-login-auth365.xyz,Action Required: Unusual login attempt detected!,109,2,Yes,.exe,8,Fail,20,Phishing
+EML-1004,2026-10-28 19:38:16,micros0ft-security-alert.com,DocuSign: Urgent Contract Signature Required,182,1,Yes,.xlsm,6,Fail,54,Phishing
+EML-1153,10/26/2026 09:04 AM,docusign-view-document.co,Claim your Q4 employee bonus before 5 PM today,176,5,Yes,.pdf,7,Pass,10,Phishing
+EML-1128,2026-10-12 17:04:41,paypa1-verify-account.net,IT Helpdesk: Mandatory VPN update attached,197,3,Yes,.xlsm,10,Fail,51,Phishing
+EML-1154,2026-10-22 22:02:08,hr-portal.company-corp.com,Your GitHub pull request was merged,478,1,No,No_Attachment,4,Neutral,715,Legitimate
+EML-1191,10/17/2026 06:05 PM,hr-portal.company-corp.com,Updated Holiday Calendar for 2026,151,1,No,No_Attachment,1,Pass,2379,Legitimate
+EML-1125,2026-10-12 19:46:52,payroll-notifications.com,Your GitHub pull request was merged,132,0,No,No_Attachment,2,,1067,Legitimate
+EML-1124,2026-10-13 17:47:21,github.com,Monthly Cloud Cost Summary Report,478,0,Yes,.docx,1,Pass,2038,Legitimate
+EML-1159,2026-10-06 19:32:14,hr-portal.company-corp.com,Your GitHub pull request was merged,151,0,Yes,.pdf,1,Pass,5138,Legitimate
+EML-1096,10/26/2026 05:47 PM,google.com,Q3 Benefits Enrollment Reminder,319,3,No,No_Attachment,2,Pass,,Legitimate
+EML-1117,2026-10-17 14:24:26,banking-alert-verify.top,Claim your Q4 employee bonus before 5 PM today,85,2,Yes,.pdf,8,Neutral,37,Phishing
+EML-1130,2026-10-29 18:45:05,hr-bonus-claim-now.click,FINAL NOTICE: Invoice #99812 overdue - Immediate payment needed,55,2,Yes,.xlsm,9,Fail,40,Phishing
+EML-1056,2026-10-24 04:15:06,secure-login-auth365.xyz,IT Helpdesk: Mandatory VPN update attached,75,4,Yes,.exe,6,Fail,28,Phishing
+EML-1003,2026-10-26 08:48:51,payroll-notifications.com,Lunch and Learn: Intro to Security,254,0,No,No_Attachment,3,Pass,3562,Legitimate
+EML-1039,10/29/2026 01:39 PM,microsoft.com,Lunch and Learn: Intro to Security,360,2,No,No_Attachment,3,Pass,5201,Legitimate
+EML-1018,2026-10-08 01:08:46,atlassian.net,Zoom recording available: Design Sync,322,0,Yes,.pdf,4,Pass,1244,legitimate
+EML-1060,2026-10-06 23:13:22,microsoft.com,Monthly Cloud Cost Summary Report,223,2,Yes,.xlsx,3,Pass,4682,Legitimate
+EML-1164,2026-10-04 00:41:10,atlassian.net,Zoom recording available: Design Sync,158,0,Yes,.docx,5,Pass,5067,Legitimate
+EML-1197,2026-10-16 10:57:32,zoom.us,Weekly Engineering Standup Notes,312,0,Yes,.pdf,4,Pass,5027,Legitimate
+EML-1002,2026-10-03 14:14:32,support-account-locked.ru,URGENT: Your password expires in 2 hours - Verify Now,188,2,Yes,.pdf,10,Fail,29,Phishing
+EML-1013,2026-10-07 01:49:59,,URGENT: Your password expires in 2 hours - Verify Now,198,2,No,No_Attachment,6,Pass,57,Phishing
+EML-1020,10/05/2026 09:11 PM,zoom.us,Your GitHub pull request was merged,118,1,Yes,.docx,1,Pass,4878,Legitimate
+EML-1009,2026-10-19 01:16:47,support-account-locked.ru,Wire Transfer Approval Needed Immediately (Confidential),194,2,Yes,.html,7,Fail,6,Phishing
+EML-1135,2026-10-05 12:04:18,paypa1-verify-account.net,Security Alert: Confirm your MFA device or lose access,183,5,Yes,.exe,6,Fail,57,Phishing
+EML-1016,2026-10-14 05:41:23,zoom.us,Team Offsite Poll - Vote by Friday,-14,0,No,No_Attachment,1,Pass,5269,Legitimate
+EML-1139,2026-10-16 19:35:59,paypa1-verify-account.net,Security Alert: Confirm your MFA device or lose access,76,2,Yes,.html,8,Fail,33,Phishing
+EML-1048,2026-10-26 02:44:01,support-account-locked.ru,Wire Transfer Approval Needed Immediately (Confidential),167,1,Yes,.zip,8,Neutral,55,Phishing
+EML-1169,2026-10-14 03:26:15,corp-hr-update-urgent.org,Claim your Q4 employee bonus before 5 PM today,192,4,Yes,.html,7,Fail,33,Phishing
+EML-1140,2026-10-14 10:58:14,banking-alert-verify.top,Claim your Q4 employee bonus before 5 PM today,51,3,Yes,.xlsm,10,Fail,25,Phishing
+EML-1036,2026-10-20 21:22:46,invoice-billing-dept.biz,Wire Transfer Approval Needed Immediately (Confidential),200,7,No,No_Attachment,9,Neutral,13,Phishing
+EML-1089,2026-10-04 03:55:24,support-account-locked.ru,HR Notice: Mandatory salary adjustment form - Click to sign,172,7,Yes,.html,7,Fail,17,Phishing
+EML-1091,2026-10-15 06:16:29,secure-login-auth365.xyz,HR Notice: Mandatory salary adjustment form - Click to sign,143,5,No,No_Attachment,7,Fail,23,Phishing
+EML-1044,2026-10-26 22:42:33,hr-bonus-claim-now.click,IT Helpdesk: Mandatory VPN update attached,126,7,Yes,.xlsm,10,Neutral,58,Phishing
+EML-1118,2026-10-29 09:09:10,atlassian.net,Weekly Engineering Standup Notes,425,0,Yes,.pdf,4,Pass,4071,Legitimate
+EML-1171,2026-10-17 03:56:53,banking-alert-verify.top,Your Microsoft 365 account has been suspended,182,1,No,No_Attachment,9,Fail,17,Phishing
+EML-1165,2026-10-28 08:05:02,support-account-locked.ru,Your Microsoft 365 account has been suspended,211,2,Yes,.exe,9,Fail,2,Phishing
+EML-1126,2026-10-26 04:31:29,support-account-locked.ru,IT Helpdesk: Mandatory VPN update attached,159,4,Yes,.exe,10,Fail,41,Phishing
+EML-1066,2026-10-06 04:55:48,banking-alert-verify.top,Action Required: Unusual login attempt detected!,48,3,Yes,.xlsm,9,Fail,12,Phishing
+EML-1087,2026-10-09 04:43:58,microsoft.com,Your GitHub pull request was merged,462,0,No,No_Attachment,1,Pass,2903,Legitimate
+EML-1168,2026-10-05 19:32:35,hr-portal.company-corp.com,Monthly Cloud Cost Summary Report,203,1,No,No_Attachment,4,Pass,1243,Legitimate
+EML-1141,2026-10-12 15:01:20,hr-portal.company-corp.com,Monthly Cloud Cost Summary Report,154,0,No,No_Attachment,4,Pass,1586,SAFE
+EML-1207,2026-10-14 12:19:24,payroll-notifications.com,Team Offsite Poll - Vote by Friday,322,0,No,No_Attachment,3,Pass,1632,Legitimate
+EML-1063,2026-10-13 06:29:17,microsoft.com,Project Phoenix Sprint Review Agenda,198,0,No,No_Attachment,3,Pass,4839,Legitimate
+EML-1146,2026-10-21 20:23:16,micros0ft-security-alert.com,Claim your Q4 employee bonus before 5 PM today,62,2,Yes,.pdf,6,Neutral,48,Phishing
+EML-1098,2026-10-28 04:23:06,github.com,Approved Travel Expense Receipt #4412,92,1,Yes,.docx,3,Neutral,2263,Legitimate
+EML-1059,2026-10-30 10:17:56,banking-alert-verify.top,HR Notice: Mandatory salary adjustment form - Click to sign,163,3,Yes,.pdf,9,Fail,32,Phishing
+EML-1085,2026-10-05 00:58:29,company-corp.com,Updated Holiday Calendar for 2026,289,2,No,No_Attachment,1,Pass,2621,Legitimate
+EML-1051,2026-10-14 12:55:29,corp-hr-update-urgent.org,URGENT: Your password expires in 2 hours - Verify Now,111,2,Yes,.html,9,Fail,49,Phishing
+EML-1040,2026-10-11 22:28:28,github.com,Team Offsite Poll - Vote by Friday,322,2,Yes,.xlsx,2,Pass,2774,Legitimate
+EML-1076,2026-10-11 18:42:06,corp-hr-update-urgent.org,Claim your Q4 employee bonus before 5 PM today,150,4,Yes,.zip,9,Neutral,36,Phishing
+EML-1107,2026-10-20 09:46:50,salesforce.com,Project Phoenix Sprint Review Agenda,314,1,No,No_Attachment,1,Fail,3740,Legitimate
+EML-1204,2026-10-09 01:13:48,micros0ft-security-alert.com,FINAL NOTICE: Invoice #99812 overdue - Immediate payment needed,173,7,Yes,.html,10,Fail,39,Phishing
+EML-1149,2026-10-09 09:48:41,github.com,Project Phoenix Sprint Review Agenda,,2,No,No_Attachment,3,Pass,3464,Legitimate
+EML-1150,2026-10-14 07:28:57,docusign-view-document.co,Claim your Q4 employee bonus before 5 PM today,92,3,Yes,.xlsm,8,Pass,34,Phishing
+EML-1142,2026-10-16 22:39:00,hr-portal.company-corp.com,Weekly Engineering Standup Notes,211,0,No,No_Attachment,5,Neutral,5437,Legitimate
+EML-1210,10/26/2026 02:46 AM,hr-bonus-claim-now.click,HR Notice: Mandatory salary adjustment form - Click to sign,167,2,Yes,.zip,8,Pass,1,Phishing
+EML-1005,2026-10-29 19:36:12,hr-portal.company-corp.com,Weekly Engineering Standup Notes,418,0,No,No_Attachment,1,Pass,1277,legitimate
+EML-1038,2026-10-24 17:32:19,slack.com,Monthly Cloud Cost Summary Report,286,1,Yes,.docx,2,Pass,3555,Legitimate
+EML-1190,2026-10-23 13:00:47,google.com,Project Phoenix Sprint Review Agenda,370,1,No,No_Attachment,2,Pass,3771,SAFE
+EML-1057,2026-10-04 00:41:21,company-corp.com,Lunch and Learn: Intro to Security,330,0,No,No_Attachment,4,Pass,4017,Legitimate
+EML-1145,2026-10-22 10:33:23,paypa1-verify-account.net,Security Alert: Confirm your MFA device or lose access,184,3,Yes,.exe,10,Fail,56,Phishing
+EML-1012,2026-10-25 07:16:32,corp-hr-update-urgent.org,Security Alert: Confirm your MFA device or lose access,72,5,Yes,.zip,10,fail,10,Phishing
+EML-1106,2026-10-06 07:26:33,paypa1-verify-account.net,Action Required: Unusual login attempt detected!,166,3,Yes,.zip,10,Fail,29,Phishing
+EML-1081,2026-10-05 20:12:58,support-account-locked.ru,Security Alert: Confirm your MFA device or lose access,79,5,Yes,.zip,9,Fail,51,Phishing
+EML-1095,2026-10-14 13:12:08,hr-bonus-claim-now.click,Claim your Q4 employee bonus before 5 PM today,180,3,Yes,.zip,7,Fail,53,Phishing
+EML-1053,2026-10-21 09:48:01,github.com,Your GitHub pull request was merged,90,1,No,No_Attachment,2,Pass,1387,legitimate
+EML-1082,2026-10-27 08:18:46,microsoft.com,Zoom recording available: Design Sync,376,3,Yes,.pdf,2,Pass,4417,Legitimate
+EML-1195,2026-10-23 03:55:50,hr-portal.company-corp.com,Team Offsite Poll - Vote by Friday,308,1,No,No_Attachment,1,Neutral,1369,Legitimate
+EML-1121,2026-10-14 13:08:24,salesforce.com,Your GitHub pull request was merged,336,1,Yes,.xlsx,3,Pass,796,Legitimate
+EML-1185,2026-10-03 05:57:33,it-helpdesk-passwordreset.info,HR Notice: Mandatory salary adjustment form - Click to sign,58,1,Yes,.zip,9,Fail,50,Phishing
+EML-1026,2026-10-21 02:06:04,hr-bonus-claim-now.click,HR Notice: Mandatory salary adjustment form - Click to sign,174,2,FALSE,.zip,6,Neutral,24,Phishing
+EML-1170,2026-10-29 17:31:01,paypa1-verify-account.net,Wire Transfer Approval Needed Immediately (Confidential),174,3,Yes,.html,7,Fail,4,Phishing
+EML-1128,2026-10-12 17:04:41,paypa1-verify-account.net,IT Helpdesk: Mandatory VPN update attached,197,3,Yes,.xlsm,10,Fail,51,Phishing
+EML-1132,2026-10-13 17:16:46,atlassian.net,Updated Holiday Calendar for 2026,250,0,Yes,.xlsx,2,Neutral,2991,Legitimate
+EML-1093,2026-10-29 17:49:51,github.com,Zoom recording available: Design Sync,260,0,No,No_Attachment,5,Pass,1570,Legitimate
+EML-1067,2026-10-09 23:07:52,hr-portal.company-corp.com,Lunch and Learn: Intro to Security,331,0,Yes,.xlsx,1,Pass,5060,Legitimate
+EML-1079,2026-10-02 04:38:51,github.com,Updated Holiday Calendar for 2026,239,1,Yes,.docx,4,Pass,1379,Legitimate
+EML-1092,2026-10-23 17:01:53,slack.com,Project Phoenix Sprint Review Agenda,84,1,Yes,.xlsx,1,Neutral,4519,Legit
+EML-1167,2026-10-06 22:26:30,zoom.us,Your GitHub pull request was merged,254,1,No,No_Attachment,3,Pass,3279,Legitimate
+EML-1137,2026-10-08 22:39:18,zoom.us,Your GitHub pull request was merged,353,0,Yes,.pdf,-5,Pass,5122,Legitimate
+EML-1120,2026-10-14 03:03:00,it-helpdesk-passwordreset.info,Your Microsoft 365 account has been suspended,99,4,Yes,.zip,8,Fail,1,Phishing
