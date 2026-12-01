@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Data &amp; ML Libraries Practice — NumPy, Pandas, Matplotlib &amp; Scikit-learn</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --purple: #7c3aed;
+      --purple-soft: #f5f3ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --code-bg: #0f172a;
+      --code-text: #f8fafc;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+    }
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+    }
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border-color: #bfdbfe;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    .container {
+      max-width: 980px;
+      margin: 28px auto 64px;
+      padding: 0 20px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero {
+      background: linear-gradient(135deg, #eff6ff 0%, #f5f3ff 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1 {
+      margin: 8px 0 10px;
+      font-size: 1.75rem;
+      line-height: 1.25;
+    }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .pill.blue { background: var(--primary-soft); color: var(--primary-dark); border-color: #bfdbfe; }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); border-color: #ddd6fe; }
+    .pill.green { background: var(--green-soft); color: var(--green); border-color: #a7f3d0; }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); border-color: #fde68a; }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+    }
+    .intro-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .intro-box h3 { margin-top: 12px; }
+    .lesson-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+    .lesson-head { margin-bottom: 8px; }
+    .lesson-exp h3 {
+      margin: 4px 0 10px;
+      font-size: 1.18rem;
+    }
+    .lesson-exp p { margin: 0 0 10px; }
+    .lesson-exp ul { margin: 0 0 12px; padding-left: 22px; }
+    code {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .code-box {
+      margin: 12px 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .copy-btn {
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn.copied { background: #10b981; }
+    .code-body {
+      margin: 0;
+      padding: 14px 16px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .practice-slot {
+      margin-top: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 2px dashed #cbd5e1;
+      background: var(--amber-soft);
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🐍 Python Libraries Practice Lab</span>
+        <span class="brand-tag">Basics → Intermediate • Empty Cells Included</span>
+      </div>
+      <nav class="tab-bar" role="tablist">
+        <button class="tab-btn active" data-tab="numpy" onclick="switchTab('numpy')">🔢 NumPy</button><button class="tab-btn" data-tab="pandas" onclick="switchTab('pandas')">🐼 Pandas</button><button class="tab-btn" data-tab="matplotlib" onclick="switchTab('matplotlib')">📊 Matplotlib</button><button class="tab-btn" data-tab="sklearn" onclick="switchTab('sklearn')">🤖 Scikit-learn</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    
+    <section id="tab-numpy" class="tab-panel active">
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="pill blue">🔢 NumPy</span>
+          <span class="pill">Basics → Intermediate</span>
+          <span class="pill green">9 Guided Exercises + 9 Empty Practice Cells</span>
+        </div>
+        <h1>NumPy — Fast Numbers &amp; Arrays (Basics → Intermediate)</h1>
+        <p>Learn how Python handles fast numerical arrays, vectorized math, indexing, statistics, filtering, and 2D tables.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_01_numpy_basics_to_intermediate.ipynb" target="_blank" rel="noopener">🚀 Open 🔢 NumPy Notebook in Colab</a>
+          <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_01_numpy_basics_to_intermediate.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+          <a class="btn btn-outline" href="notebooks/practice_01_numpy_basics_to_intermediate.ipynb" download="practice_01_numpy_basics_to_intermediate.ipynb">⬇️ Download .ipynb</a>
+        </div>
+      </div>
+
+      <div class="intro-box">
+        <p># 🔢 Practice Lab 1: NumPy (Basics → Intermediate)</p>
+<p><strong>Who this is for:</strong> Complete beginners to Python and NumPy.</p>
+<p><strong>How to use this notebook:</strong></p>
+<p>1. Read each plain-English explanation.</p>
+<p>2. Run the example code cell (<code>Shift + Enter</code>) and look at the output.</p>
+<p>3. <strong>Practice immediately:</strong> Right after every example cell, there is an <strong>empty code cell</strong> waiting for you. Try typing the code yourself (without copy-pasting!) and run it!</p>
+<p>---</p>
+<h3>What Is NumPy and Why Do We Use It?</h3>
+<p>Regular Python <strong>lists</strong> are great for storing items, but they are slow for math. For example, if you try <code>[10, 20, 30] * 2</code> in normal Python, it duplicates the list (<code>[10, 20, 30, 10, 20, 30]</code>) instead of multiplying the numbers!</p>
+<p><strong>NumPy</strong> (<em>Numerical Python</em>) gives us <strong>arrays</strong>—super-fast number lists and tables built specifically for math and Machine Learning.</p>
+      </div>
+
+      
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 1 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 1 (Basic): Importing NumPy &amp; Creating Your First Array</h3>
+<ul>
+<li><code>import numpy as np</code> loads NumPy and gives it the standard nickname <code>np</code>.</li>
+<li><code>np.array([...])</code> converts a regular Python list <code>[...]</code> into a fast NumPy array.</li>
+<li><strong>Scenario:</strong> Store the number of failed login attempts for 5 users.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">import numpy as np
+
+failed_logins = np.array([0, 2, 7, 1, 12])
+print(&quot;Array:&quot;, failed_logins)
+print(&quot;Type:&quot;, type(failed_logins))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 1!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 2 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 2 (Basic): Inspecting Array Shape, Dimensions &amp; Data Type</h3>
+<p>Every NumPy array remembers useful facts about itself:</p>
+<ul>
+<li><code>.ndim</code> → how many dimensions (<code>1</code> = flat list, <code>2</code> = table of rows &amp; columns)</li>
+<li><code>.shape</code> → how many items/rows/columns <code>(5,)</code></li>
+<li><code>.dtype</code> → what kind of numbers are stored (<code>int64</code>, <code>float64</code>)</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;Dimensions (.ndim):&quot;, failed_logins.ndim)
+print(&quot;Shape (.shape):&quot;, failed_logins.shape)
+print(&quot;Data type (.dtype):&quot;, failed_logins.dtype)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 2!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 3 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 3 (Basic): Vectorized Math (Do Math on Every Item at Once!)</h3>
+<p>Unlike regular Python lists, NumPy lets you add, subtract, multiply, or divide <strong>every number in an array with one simple expression</strong>—no <code>for</code> loop needed!</p>
+<ul>
+<li><strong>Scenario:</strong> Convert outbound network traffic from <strong>bytes</strong> into <strong>kilobytes (KB)</strong> by dividing by <code>1024</code>.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">bytes_sent = np.array([1024, 2048, 5120, 10240])
+kb_sent = bytes_sent / 1024
+
+print(&quot;Bytes:&quot;, bytes_sent)
+print(&quot;Kilobytes:&quot;, kb_sent)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 3!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 4 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 4 (Basic): Generating Number Sequences (<code>arange</code>, <code>zeros</code>, <code>ones</code>)</h3>
+<p>Often you need quick placeholder arrays or sequences:</p>
+<ul>
+<li><code>np.arange(start, stop)</code> → creates numbers from <code>start</code> up to (not including) <code>stop</code>.</li>
+<li><code>np.zeros(5)</code> → creates five <code>0.</code> values.</li>
+<li><code>np.ones(5)</code> → creates five <code>1.</code> values.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">hours = np.arange(0, 6)       # 0, 1, 2, 3, 4, 5
+zeros_arr = np.zeros(4)       # [0. 0. 0. 0.]
+ones_arr = np.ones(4)         # [1. 1. 1. 1.]
+
+print(&quot;Hours:&quot;, hours)
+print(&quot;Zeros:&quot;, zeros_arr)
+print(&quot;Ones:&quot;, ones_arr)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 4!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 5 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 5 (Basic): Indexing &amp; Slicing (Grabbing Specific Positions)</h3>
+<p>Python starts counting positions at <strong><code>0</code></strong> (not <code>1</code>!):</p>
+<ul>
+<li><code>arr[0]</code> → first item</li>
+<li><code>arr[-1]</code> → last item</li>
+<li><code>arr[1:4]</code> → items at index <code>1</code>, <code>2</code>, and <code>3</code> (stops before <code>4</code>)</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">alerts = np.array([12, 45, 8, 99, 23, 60])
+
+print(&quot;First alert count:&quot;, alerts[0])
+print(&quot;Last alert count:&quot;, alerts[-1])
+print(&quot;Middle slice [1:4]:&quot;, alerts[1:4])</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 5!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 6 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 6 (Intermediate): Built-In Statistics (<code>.mean()</code>, <code>.median()</code>, <code>.max()</code>, <code>.std()</code>)</h3>
+<p>NumPy calculates summary statistics across thousands of numbers instantly:</p>
+<ul>
+<li><code>.mean()</code> = average</li>
+<li><code>np.median(arr)</code> = middle value</li>
+<li><code>.min()</code> / <code>.max()</code> = lowest / highest</li>
+<li><code>.std()</code> = standard deviation (how spread out the numbers are)</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">response_ms = np.array([120, 135, 110, 140, 950, 125])
+
+print(&quot;Average (mean):&quot;, response_ms.mean())
+print(&quot;Middle value (median):&quot;, np.median(response_ms))
+print(&quot;Fastest (min):&quot;, response_ms.min(), &quot;| Slowest (max):&quot;, response_ms.max())
+print(&quot;Spread (std):&quot;, round(response_ms.std(), 2))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 6!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 7 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 7 (Intermediate): Boolean Filtering (Finding Suspects in One Line!)</h3>
+<p>You can ask a question like <code>alerts &gt; 40</code>, which creates <code>True/False</code> flags, and put that inside <code>alerts[...]</code> to keep <strong>only</strong> the matching values!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">alerts = np.array([12, 45, 8, 99, 23, 60])
+
+is_high = alerts &gt; 40
+high_alerts = alerts[is_high]
+
+print(&quot;Mask (True/False):&quot;, is_high)
+print(&quot;Only alerts &gt; 40:&quot;, high_alerts)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 7!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 8 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 8 (Intermediate): Conditional Labels with <code>np.where()</code></h3>
+<p><code>np.where(condition, value_if_true, value_if_false)</code> works just like an Excel <code>IF(...)</code> formula across an entire array!</p>
+<ul>
+<li><strong>Scenario:</strong> Label sessions with <code>failed_logins &gt;= 5</code> as <code>1</code> (Threat) and others as <code>0</code> (Benign).</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">failed_logins = np.array([0, 2, 7, 1, 12, 5])
+threat_flags = np.where(failed_logins &gt;= 5, 1, 0)
+
+print(&quot;Failed logins:&quot;, failed_logins)
+print(&quot;Threat flags: &quot;, threat_flags)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 8!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 9 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 9 (Intermediate): Working with 2D Arrays (Rows &amp; Columns!)</h3>
+<p>Machine Learning models take <strong>2D tables</strong> (rows = events, columns = features).</p>
+<ul>
+<li><code>.reshape(rows, cols)</code> turns a 1D list into a 2D table.</li>
+<li><code>table[row, col]</code> picks a specific cell, and <code>axis=0</code> calculates down each column!</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body"># 3 security events, 2 features each: [failed_logins, bytes_mb]
+events_2d = np.array([
+    [0, 2],
+    [8, 15],
+    [1, 350]
+])
+
+print(&quot;Shape (rows, cols):&quot;, events_2d.shape)
+print(&quot;Row 1, Col 0 (2nd event&#x27;s failed_logins):&quot;, events_2d[1, 0])
+print(&quot;All rows, Col 1 (all bytes_mb):&quot;, events_2d[:, 1])
+print(&quot;Column averages (axis=0):&quot;, events_2d.mean(axis=0))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 9!
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="tab-pandas" class="tab-panel">
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="pill green">🐼 Pandas</span>
+          <span class="pill">Basics → Intermediate</span>
+          <span class="pill green">10 Guided Exercises + 10 Empty Practice Cells</span>
+        </div>
+        <h1>Pandas — Tables &amp; DataFrames (Basics → Intermediate)</h1>
+        <p>Master programmable Excel in Python: DataFrames, selecting columns/rows, filtering, cleaning blanks &amp; duplicates, grouping, and encoding.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_02_pandas_basics_to_intermediate.ipynb" target="_blank" rel="noopener">🚀 Open 🐼 Pandas Notebook in Colab</a>
+          <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_02_pandas_basics_to_intermediate.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+          <a class="btn btn-outline" href="notebooks/practice_02_pandas_basics_to_intermediate.ipynb" download="practice_02_pandas_basics_to_intermediate.ipynb">⬇️ Download .ipynb</a>
+        </div>
+      </div>
+
+      <div class="intro-box">
+        <p># 🐼 Practice Lab 2: Pandas (Basics → Intermediate)</p>
+<p><strong>Who this is for:</strong> Complete beginners to Python and Pandas.</p>
+<p><strong>How to use this notebook:</strong></p>
+<p>1. Read each plain-English explanation.</p>
+<p>2. Run the example code cell (<code>Shift + Enter</code>).</p>
+<p>3. Write the code yourself in the <strong>empty cell</strong> right below each example!</p>
+<p>---</p>
+<h3>What Is Pandas and Why Do We Use It?</h3>
+<p>Think of <strong>Pandas</strong> as <strong>programmable Excel</strong> for Python. It handles real-world tables (CSV files, security logs, spreadsheets) with column names, text, dates, and numbers—called a <strong>DataFrame</strong> (<code>df</code>).</p>
+      </div>
+
+      
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 1 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 1 (Basic): Importing Pandas &amp; Creating a DataFrame</h3>
+<ul>
+<li><code>import pandas as pd</code> loads Pandas with the standard nickname <code>pd</code>.</li>
+<li>A Python dictionary <code>{ &quot;column_name&quot;: [values...] }</code> turns cleanly into a <code>pd.DataFrame(...)</code>.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">import pandas as pd
+
+log_data = {
+    &quot;user&quot;: [&quot;alice&quot;, &quot;bob&quot;, &quot;charlie&quot;, &quot;david&quot;, &quot;eve&quot;, &quot;alice&quot;],
+    &quot;role&quot;: [&quot;Employee&quot;, &quot;Admin&quot;, &quot;Engineer&quot;, &quot;Contractor&quot;, &quot;Admin&quot;, &quot;Employee&quot;],
+    &quot;failed_logins&quot;: [0, 9, 1, 6, 0, 0],
+    &quot;bytes_sent&quot;: [1200, 8500, 45000, 320000, 900, 1200],
+    &quot;protocol&quot;: [&quot;HTTPS&quot;, &quot;SSH&quot;, &quot;HTTPS&quot;, &quot;FTP&quot;, &quot;HTTPS&quot;, &quot;HTTPS&quot;]
+}
+
+df = pd.DataFrame(log_data)
+df</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 1!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 2 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 2 (Basic): Quick First Inspection (<code>.head()</code>, <code>.shape</code>, <code>.columns</code>, <code>.info()</code>)</h3>
+<p>Whenever you open a new table, always inspect it before changing anything:</p>
+<ul>
+<li><code>.head(3)</code> → first 3 rows</li>
+<li><code>.shape</code> → <code>(rows, columns)</code></li>
+<li><code>.columns</code> → list of column names</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;Shape (rows, cols):&quot;, df.shape)
+print(&quot;Columns:&quot;, list(df.columns))
+print(&quot;\nFirst 3 rows:&quot;)
+df.head(3)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 2!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 3 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 3 (Basic): Selecting One Column vs. Multiple Columns</h3>
+<ul>
+<li><strong>One column</strong> uses single brackets: <code>df[&quot;user&quot;]</code> (returns a 1D <code>Series</code>).</li>
+<li><strong>Multiple columns</strong> use <strong>double brackets</strong>: <code>df[[&quot;user&quot;, &quot;failed_logins&quot;]]</code> (returns a 2D <code>DataFrame</code>).</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body"># Select two columns together
+subset = df[[&quot;user&quot;, &quot;failed_logins&quot;, &quot;protocol&quot;]]
+subset</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 3!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 4 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 4 (Basic): Selecting Specific Rows with <code>.iloc[]</code> and <code>.loc[]</code></h3>
+<ul>
+<li><code>.iloc[0]</code> → grab row by <strong>integer position</strong> (<code>0</code> = first row).</li>
+<li><code>.iloc[0:3]</code> → grab rows <code>0</code>, <code>1</code>, <code>2</code>.</li>
+<li><code>.loc[row_condition, col_names]</code> → grab rows by <strong>label or condition</strong>.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;First row using iloc[0]:&quot;)
+print(df.iloc[0])
+
+print(&quot;\nRows 1 to 3, only user &amp; protocol:&quot;)
+df.loc[1:3, [&quot;user&quot;, &quot;protocol&quot;]]</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 4!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 5 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 5 (Basic): Adding a New Calculated Column</h3>
+<p>Just assign <code>df[&quot;new_col_name&quot;] = ...</code>!</p>
+<ul>
+<li><strong>Scenario:</strong> Convert <code>bytes_sent</code> to kilobytes (<code>kb_sent</code>).</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">df[&quot;kb_sent&quot;] = (df[&quot;bytes_sent&quot;] / 1024).round(2)
+df[[&quot;user&quot;, &quot;bytes_sent&quot;, &quot;kb_sent&quot;]]</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 5!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 6 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 6 (Intermediate): Filtering Rows with Conditions (<code>&amp;</code> = AND, <code>|</code> = OR)</h3>
+<p>Put a condition inside <code>df[...]</code> to keep only matching rows.</p>
+<p>Remember: when combining two conditions in Pandas, wrap each one in parentheses <code>( ... ) &amp; ( ... )</code>!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body"># Find events where failed_logins &gt;= 5 OR kb_sent &gt; 100
+suspicious = df[(df[&quot;failed_logins&quot;] &gt;= 5) | (df[&quot;kb_sent&quot;] &gt; 100)]
+suspicious</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 6!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 7 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 7 (Intermediate): Checking &amp; Removing Duplicate Rows</h3>
+<p>Notice row 0 and row 5 (<code>alice</code>, <code>Employee</code>, <code>0</code>, <code>1200</code>, <code>HTTPS</code>) are identical!</p>
+<ul>
+<li><code>.duplicated().sum()</code> counts duplicate rows.</li>
+<li><code>.drop_duplicates()</code> removes exact duplicates.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;Duplicates found:&quot;, df.duplicated().sum())
+df_clean = df.drop_duplicates().copy()
+print(&quot;Rows after removing duplicates:&quot;, len(df_clean))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 7!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 8 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 8 (Intermediate): Handling Missing Values (<code>.isnull()</code>, <code>.fillna()</code>)</h3>
+<p>Real logs always have blanks (<code>None</code> or <code>NaN</code>). Let&#x27;s add one missing value on purpose, detect it with <code>.isnull().sum()</code>, and fill it safely with <code>.fillna()</code>.</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">import numpy as np
+
+df_messy = df_clean.copy()
+df_messy.loc[2, &quot;bytes_sent&quot;] = np.nan  # Inject 1 blank value
+
+print(&quot;Missing values per column:&quot;)
+print(df_messy.isnull().sum())
+
+# Fill missing bytes_sent with the median (middle) value
+median_bytes = df_messy[&quot;bytes_sent&quot;].median()
+df_messy[&quot;bytes_sent&quot;] = df_messy[&quot;bytes_sent&quot;].fillna(median_bytes)
+print(&quot;\nMissing values after fillna:&quot;, df_messy[&quot;bytes_sent&quot;].isnull().sum())</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 8!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 9 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 9 (Intermediate): Counting Categories &amp; Sorting (<code>.value_counts()</code>, <code>.sort_values()</code>)</h3>
+<ul>
+<li><code>.value_counts()</code> counts how many times each category appears.</li>
+<li><code>.sort_values(by=&quot;...&quot;, ascending=False)</code> sorts from highest to lowest.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;Protocol counts:&quot;)
+print(df_clean[&quot;protocol&quot;].value_counts())
+
+print(&quot;\nSorted by failed_logins (highest first):&quot;)
+df_clean.sort_values(by=&quot;failed_logins&quot;, ascending=False)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 9!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 10 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 10 (Intermediate): Grouping &amp; Aggregating (<code>.groupby()</code>) + Encoding (<code>.map()</code>)</h3>
+<ul>
+<li><code>.groupby(&quot;role&quot;)[[&quot;failed_logins&quot;, &quot;bytes_sent&quot;]].mean()</code> computes averages per role (just like an Excel Pivot Table!).</li>
+<li><code>.map({...})</code> converts text categories into numbers for ML.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">print(&quot;Average stats by user role:&quot;)
+print(df_clean.groupby(&quot;role&quot;)[[&quot;failed_logins&quot;, &quot;bytes_sent&quot;]].mean().round(1))
+
+# Encode Admin=1, others=0 using .map() or .apply()
+df_clean[&quot;is_ssh&quot;] = df_clean[&quot;protocol&quot;].map({&quot;HTTPS&quot;: 0, &quot;FTP&quot;: 0, &quot;SSH&quot;: 1})
+df_clean[[&quot;user&quot;, &quot;protocol&quot;, &quot;is_ssh&quot;]]</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 10!
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="tab-matplotlib" class="tab-panel">
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="pill amber">📊 Matplotlib</span>
+          <span class="pill">Basics → Intermediate</span>
+          <span class="pill green">8 Guided Exercises + 8 Empty Practice Cells</span>
+        </div>
+        <h1>Matplotlib — Data Visualization (Basics → Intermediate)</h1>
+        <p>Turn raw numbers into line plots, bar charts, scatter plots, histograms, box plots, and side-by-side dashboards.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_03_matplotlib_basics_to_intermediate.ipynb" target="_blank" rel="noopener">🚀 Open 📊 Matplotlib Notebook in Colab</a>
+          <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_03_matplotlib_basics_to_intermediate.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+          <a class="btn btn-outline" href="notebooks/practice_03_matplotlib_basics_to_intermediate.ipynb" download="practice_03_matplotlib_basics_to_intermediate.ipynb">⬇️ Download .ipynb</a>
+        </div>
+      </div>
+
+      <div class="intro-box">
+        <p># 📊 Practice Lab 3: Matplotlib (Basics → Intermediate)</p>
+<p><strong>Who this is for:</strong> Complete beginners to Python and Data Visualization.</p>
+<p><strong>How to use this notebook:</strong></p>
+<p>1. Read each plain-English explanation.</p>
+<p>2. Run the chart code cell (<code>Shift + Enter</code>) and inspect the chart.</p>
+<p>3. Write the code yourself in the <strong>empty cell</strong> right below each example!</p>
+<p>---</p>
+<h3>What Is Matplotlib and Why Do We Use It?</h3>
+<p>Humans spot trends, spikes, and outliers in a picture <strong>10x faster</strong> than staring at 500 rows in a spreadsheet. <strong>Matplotlib</strong> (<code>matplotlib.pyplot</code> nicknamed <code>plt</code>) is Python&#x27;s foundational charting library.</p>
+      </div>
+
+      
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 1 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 1 (Basic): Importing Matplotlib &amp; Drawing Your First Line Plot (<code>plt.plot()</code>)</h3>
+<ul>
+<li><code>import matplotlib.pyplot as plt</code> loads the plotting toolkit.</li>
+<li><code>plt.plot(x, y)</code> connects points with a line—perfect for tracking events over time!</li>
+<li><code>plt.show()</code> displays the finished chart cleanly.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">import matplotlib.pyplot as plt
+
+days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;]
+alerts = [12, 19, 15, 42, 18]
+
+plt.plot(days, alerts)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 1!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 2 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 2 (Basic): Styling Your Line Plot (Titles, Axis Labels, Markers, Grid)</h3>
+<p>A chart without a title or labels confuses teammates! Let&#x27;s add:</p>
+<ul>
+<li><code>marker=&quot;o&quot;</code> → draws dots at each day</li>
+<li><code>color=&quot;crimson&quot;</code> &amp; <code>linewidth=2</code> → makes the line stand out</li>
+<li><code>plt.title()</code>, <code>plt.xlabel()</code>, <code>plt.ylabel()</code>, <code>plt.grid(True)</code></li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">plt.figure(figsize=(7, 4))
+plt.plot(days, alerts, marker=&quot;o&quot;, color=&quot;crimson&quot;, linewidth=2)
+plt.title(&quot;Daily Security Alerts (Spike on Thursday!)&quot;)
+plt.xlabel(&quot;Day of Week&quot;)
+plt.ylabel(&quot;Number of Alerts&quot;)
+plt.grid(True, linestyle=&quot;--&quot;, alpha=0.5)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 2!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 3 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 3 (Basic): Vertical Bar Chart (<code>plt.bar()</code>)</h3>
+<p>Bar charts are best for comparing <strong>counts across categories</strong> (for example, how many attacks of each type happened this month).</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">attack_types = [&quot;Brute Force&quot;, &quot;Phishing&quot;, &quot;Web Attack&quot;, &quot;Malware C2&quot;]
+counts = [28, 35, 22, 14]
+
+plt.figure(figsize=(7, 4))
+plt.bar(attack_types, counts, color=[&quot;#2563eb&quot;, &quot;#7c3aed&quot;, &quot;#d97706&quot;, &quot;#e11d48&quot;])
+plt.title(&quot;Detected Threats by Attack Category&quot;)
+plt.ylabel(&quot;Count&quot;)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 3!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 4 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 4 (Basic): Horizontal Bar Chart (<code>plt.barh()</code>)</h3>
+<p>When category names are long (like ML feature names!), <code>plt.barh()</code> flips the bars sideways so labels are super easy to read.</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">features = [&quot;bytes_ratio&quot;, &quot;uses_https&quot;, &quot;failed_logins&quot;, &quot;url_length&quot;]
+importance = [0.34, 0.25, 0.22, 0.19]
+
+plt.figure(figsize=(7, 3.5))
+plt.barh(features, importance, color=&quot;#059669&quot;)
+plt.title(&quot;Top 4 Most Important Features&quot;)
+plt.xlabel(&quot;Importance Score&quot;)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 4!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 5 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 5 (Intermediate): Scatter Plot (<code>plt.scatter()</code>) with Two Groups + Legend</h3>
+<p>Scatter plots show <strong>two numeric variables at once</strong> (<code>x</code> vs <code>y</code>)—helping you visually see whether Benign events and Threat events separate!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body"># Benign sessions (blue) vs Threat sessions (red)
+benign_failed = [0, 1, 0, 2, 1, 0]
+benign_mb =     [2, 5, 3, 6, 4, 8]
+
+threat_failed = [7, 12, 9, 2, 1, 10]
+threat_mb =     [15, 25, 18, 420, 380, 300]
+
+plt.figure(figsize=(7, 4))
+plt.scatter(benign_failed, benign_mb, color=&quot;royalblue&quot;, s=80, label=&quot;Benign&quot;)
+plt.scatter(threat_failed, threat_mb, color=&quot;crimson&quot;, s=80, marker=&quot;X&quot;, label=&quot;Threat&quot;)
+
+plt.title(&quot;Failed Logins vs. Data Sent (MB)&quot;)
+plt.xlabel(&quot;Failed Logins&quot;)
+plt.ylabel(&quot;Outbound Data (MB)&quot;)
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 5!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 6 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 6 (Intermediate): Histogram (<code>plt.hist()</code>) — Checking Distributions</h3>
+<p>A histogram groups numbers into buckets (&quot;bins&quot;) so you can see <strong>what is normal vs. unusual</strong> (e.g., what hours employees usually log in).</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">login_hours = [9, 9, 10, 10, 11, 11, 12, 14, 15, 16, 17, 9, 10, 11, 2, 3, 23]
+
+plt.figure(figsize=(7, 4))
+plt.hist(login_hours, bins=8, color=&quot;#6366f1&quot;, edgecolor=&quot;white&quot;)
+plt.title(&quot;Distribution of User Login Hours&quot;)
+plt.xlabel(&quot;Hour of Day (0–23)&quot;)
+plt.ylabel(&quot;Number of Logins&quot;)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 6!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 7 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 7 (Intermediate): Box Plot (<code>plt.boxplot()</code>) — Spotting Outliers Instantly</h3>
+<p>A <strong>Box Plot</strong> shows the middle 50% of values inside a box and flags extreme outliers as little circles far above/below the whiskers!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">session_seconds = [45, 60, 120, 95, 110, 80, 130, 75, 90, 950]  # 950 is an outlier!
+
+plt.figure(figsize=(5, 4))
+plt.boxplot(session_seconds, vert=True)
+plt.title(&quot;Session Duration (Seconds) — Outlier Check&quot;)
+plt.ylabel(&quot;Seconds&quot;)
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 7!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 8 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Step 8 (Intermediate): Multiple Charts Side-by-Side (<code>plt.subplots()</code>)</h3>
+<p><code>fig, axes = plt.subplots(1, 2, figsize=(11, 4))</code> creates <strong>1 row, 2 columns</strong> of charts in one figure (<code>axes[0]</code> on the left, <code>axes[1]</code> on the right). <code>plt.tight_layout()</code> keeps labels from overlapping!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">fig, axes = plt.subplots(1, 2, figsize=(11, 4))
+
+# Left chart: Line plot
+axes[0].plot(days, alerts, marker=&quot;o&quot;, color=&quot;#2563eb&quot;)
+axes[0].set_title(&quot;Daily Alert Trend&quot;)
+axes[0].set_ylabel(&quot;Alerts&quot;)
+
+# Right chart: Bar plot
+axes[1].bar(attack_types, counts, color=&quot;#e11d48&quot;)
+axes[1].set_title(&quot;Attack Breakdown&quot;)
+axes[1].tick_params(axis=&quot;x&quot;, rotation=20)
+
+plt.tight_layout()
+plt.show()</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 8!
+          </div>
+        </div>
+        
+    </section>
+    
+    <section id="tab-sklearn" class="tab-panel">
+      <div class="hero">
+        <div class="hero-meta">
+          <span class="pill purple">🤖 Scikit-learn</span>
+          <span class="pill">Basics → Intermediate</span>
+          <span class="pill green">9 Guided Exercises + 9 Empty Practice Cells</span>
+        </div>
+        <h1>Scikit-learn — Machine Learning Step by Step (Basics → Intermediate)</h1>
+        <p>Practice one scenario at a time: X/y setup, LabelEncoder, train_test_split, StandardScaler, Decision Trees, Random Forest, metrics, and IsolationForest.</p>
+        <div class="action-row">
+          <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_04_sklearn_basics_to_intermediate.ipynb" target="_blank" rel="noopener">🚀 Open 🤖 Scikit-learn Notebook in Colab</a>
+          <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/practice_04_sklearn_basics_to_intermediate.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+          <a class="btn btn-outline" href="notebooks/practice_04_sklearn_basics_to_intermediate.ipynb" download="practice_04_sklearn_basics_to_intermediate.ipynb">⬇️ Download .ipynb</a>
+        </div>
+      </div>
+
+      <div class="intro-box">
+        <p># 🤖 Practice Lab 4: Scikit-learn (Basics → Intermediate)</p>
+<p><strong>Who this is for:</strong> Complete beginners to Python and Machine Learning.</p>
+<p><strong>How to use this notebook:</strong></p>
+<p>We break Machine Learning down into <strong>one tiny scenario at a time</strong> (splitting data, scaling numbers, encoding labels, training, predicting, evaluating, and unsupervised anomaly detection).</p>
+<p>1. Read the explanation for each single scenario.</p>
+<p>2. Run the small code cell (<code>Shift + Enter</code>).</p>
+<p>3. Write the code yourself in the <strong>empty cell</strong> right below each example!</p>
+<p>---</p>
+<h3>What Is Scikit-learn (<code>sklearn</code>)?</h3>
+<p><code>scikit-learn</code> is Python&#x27;s standard Machine Learning library. Almost every tool in it follows the same clean 3-step rhythm: <strong>Create → <code>.fit()</code> → <code>.predict()</code></strong> (or <code>.transform()</code>).</p>
+      </div>
+
+      
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 1 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 1 (Basic): Creating Features (<code>X</code>) and Target (<code>y</code>)</h3>
+<p>Before using <code>sklearn</code>, we always split our dataset into:</p>
+<ul>
+<li><strong><code>X</code> (Features):</strong> The clue columns (<code>failed_logins</code>, <code>bytes_mb</code>, <code>is_night</code>).</li>
+<li><strong><code>y</code> (Target):</strong> The single answer column we want to predict (<code>threat_label</code>: <code>&quot;Benign&quot;</code> or <code>&quot;Threat&quot;</code>).</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">import pandas as pd
+import numpy as np
+
+# Tiny 12-row sample security dataset
+data = pd.DataFrame({
+    &quot;failed_logins&quot;: [0, 1, 0, 2, 1, 0,   8, 12, 6, 1, 10, 9],
+    &quot;bytes_mb&quot;:      [2, 5, 3, 4, 6, 3,   10, 15, 420, 380, 500, 12],
+    &quot;is_night&quot;:      [0, 0, 0, 0, 1, 0,   1, 1, 1, 1, 1, 1],
+    &quot;threat_label&quot;:  [&quot;Benign&quot;, &quot;Benign&quot;, &quot;Benign&quot;, &quot;Benign&quot;, &quot;Benign&quot;, &quot;Benign&quot;,
+                      &quot;Threat&quot;, &quot;Threat&quot;, &quot;Threat&quot;, &quot;Threat&quot;, &quot;Threat&quot;, &quot;Threat&quot;]
+})
+
+X = data[[&quot;failed_logins&quot;, &quot;bytes_mb&quot;, &quot;is_night&quot;]]
+y = data[&quot;threat_label&quot;]
+
+print(&quot;X shape (rows, features):&quot;, X.shape)
+print(&quot;y shape (rows,):&quot;, y.shape)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 1!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 2 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 2 (Basic): Encoding Text Answers into Numbers (<code>LabelEncoder</code>)</h3>
+<p>Computers prefer <code>0</code> and <code>1</code> instead of <code>&quot;Benign&quot;</code> and <code>&quot;Threat&quot;</code>.</p>
+<p><code>LabelEncoder</code> automatically maps sorted text labels alphabetically into <code>0, 1, ...</code> (<code>Benign → 0</code>, <code>Threat → 1</code>).</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.preprocessing import LabelEncoder
+
+encoder = LabelEncoder()
+y_num = encoder.fit_transform(y)
+
+print(&quot;Mapping learned:&quot;, list(encoder.classes_))
+print(&quot;Numeric y:&quot;, y_num)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 2!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill blue">Exercise 3 • Basic</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 3 (Basic): Splitting Data into Train &amp; Test (<code>train_test_split</code>)</h3>
+<p>Why split? Never grade a student on the exact flashcards they memorized!</p>
+<ul>
+<li><code>test_size=0.25</code> → holds out 25% of rows as a sealed exam (<code>X_test</code>, <code>y_test</code>), leaving 75% for studying (<code>X_train</code>, <code>y_train</code>).</li>
+<li><code>random_state=42</code> → freezes the random shuffle so you get the exact same split every run.</li>
+<li><code>stratify=y_num</code> → ensures Train and Test keep the same Benign/Threat balance!</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y_num, test_size=0.25, random_state=42, stratify=y_num
+)
+
+print(&quot;Training rows:&quot;, X_train.shape[0], &quot;| Testing rows:&quot;, X_test.shape[0])
+print(&quot;y_train:&quot;, y_train)
+print(&quot;y_test: &quot;, y_test)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 3!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 4 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 4 (Intermediate): Feature Scaling (<code>StandardScaler</code>)</h3>
+<p>Notice <code>bytes_mb</code> reaches <code>500</code>, while <code>is_night</code> is only <code>0</code> or <code>1</code>. <code>StandardScaler</code> puts every feature on a fair scale (mean = <code>0</code>, std = <code>1</code>).</p>
+<p><strong>Golden Rule:</strong> Call <code>.fit_transform()</code> ONLY on <code>X_train</code>, and ONLY <code>.transform()</code> on <code>X_test</code> so the test set never leaks into training!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.preprocessing import StandardScaler
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+print(&quot;Before scaling (first train row):&quot;, X_train.iloc[0].values)
+print(&quot;After scaling  (first train row):&quot;, X_train_scaled[0].round(2))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 4!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 5 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 5 (Intermediate): Training &amp; Predicting (<code>DecisionTreeClassifier</code>)</h3>
+<p>Every supervised classifier in <code>sklearn</code> uses the exact same 3 steps:</p>
+<p>1. Create the model: <code>model = DecisionTreeClassifier(random_state=42)</code></p>
+<p>2. Train it on training data: <code>model.fit(X_train, y_train)</code></p>
+<p>3. Predict on unseen test data: <code>model.predict(X_test)</code></p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.tree import DecisionTreeClassifier
+
+tree_model = DecisionTreeClassifier(random_state=42)
+tree_model.fit(X_train, y_train)
+
+tree_preds = tree_model.predict(X_test)
+print(&quot;Actual y_test:   &quot;, y_test)
+print(&quot;Model predicts:  &quot;, tree_preds)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 5!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 6 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 6 (Intermediate): Predicting on Brand-New Events + Confidence (<code>predict_proba</code>)</h3>
+<p>Let&#x27;s train a <code>RandomForestClassifier</code> (100 trees voting together!) and ask it both:</p>
+<ul>
+<li><code>.predict(new_event)</code> → <code>0</code> (Benign) or <code>1</code> (Threat)</li>
+<li><code>.predict_proba(new_event)</code> → exact probability percentages!</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.ensemble import RandomForestClassifier
+
+rf_model = RandomForestClassifier(n_estimators=100, random_state=42)
+rf_model.fit(X_train, y_train)
+
+new_logs = pd.DataFrame([
+    {&quot;failed_logins&quot;: 0, &quot;bytes_mb&quot;: 4, &quot;is_night&quot;: 0},
+    {&quot;failed_logins&quot;: 11, &quot;bytes_mb&quot;: 350, &quot;is_night&quot;: 1}
+])
+
+print(&quot;Predictions (0=Benign, 1=Threat):&quot;, rf_model.predict(new_logs))
+print(&quot;Probabilities [P(Benign), P(Threat)]:\n&quot;, rf_model.predict_proba(new_logs).round(2))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 6!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 7 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 7 (Intermediate): Evaluating Your Model (Accuracy, Precision, Recall &amp; Confusion Matrix)</h3>
+<ul>
+<li><strong>Accuracy:</strong> Overall % correct.</li>
+<li><strong>Precision:</strong> Out of everything flagged as Threat, how many were real?</li>
+<li><strong>Recall:</strong> Out of all real Threats, how many did we catch?</li>
+<li><strong>Confusion Matrix:</strong> <code>[[True Benign, False Alarm], [Missed Threat, Caught Threat]]</code>.</li>
+</ul></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.metrics import accuracy_score, precision_score, recall_score, confusion_matrix
+
+rf_preds = rf_model.predict(X_test)
+
+print(&quot;Accuracy:&quot;, accuracy_score(y_test, rf_preds))
+print(&quot;Precision:&quot;, precision_score(y_test, rf_preds))
+print(&quot;Recall:&quot;, recall_score(y_test, rf_preds))
+print(&quot;Confusion Matrix:\n&quot;, confusion_matrix(y_test, rf_preds))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 7!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 8 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 8 (Intermediate): Comparing a Second Model (<code>LogisticRegression</code> on Scaled Data)</h3>
+<p>When trying a linear model like <code>LogisticRegression</code>, remember to pass the <strong>scaled</strong> <code>X_train_scaled</code> and <code>X_test_scaled</code>!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.linear_model import LogisticRegression
+
+lr_model = LogisticRegression(random_state=42)
+lr_model.fit(X_train_scaled, y_train)
+
+lr_preds = lr_model.predict(X_test_scaled)
+print(&quot;Logistic Regression Accuracy:&quot;, accuracy_score(y_test, lr_preds))</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 8!
+          </div>
+        </div>
+        
+        <div class="lesson-card">
+          <div class="lesson-head">
+            <span class="pill purple">Exercise 9 • Intermediate</span>
+          </div>
+          <div class="lesson-exp"><h3>Scenario 9 (Intermediate): Unsupervised Anomaly Detection (<code>IsolationForest</code>) — No Labels Needed!</h3>
+<p>What if you don&#x27;t have <code>y</code> labels? <code>IsolationForest</code> learns from <code>X</code> <strong>alone</strong> and outputs <code>-1</code> for unusual anomalies and <code>1</code> for normal points!</p></div>
+          <div class="code-box">
+            <div class="code-header">
+              <span>Example Python Code (Run &amp; Study)</span>
+              <button class="copy-btn" onclick="copyCode(this)">Copy Code</button>
+            </div>
+            <pre class="code-body">from sklearn.ensemble import IsolationForest
+
+iso = IsolationForest(contamination=0.25, random_state=42)
+iso.fit(X_train_scaled)
+
+anomaly_flags = iso.predict(X_test_scaled)
+print(&quot;Test y_test (0=Benign, 1=Threat):&quot;, y_test)
+print(&quot;IsolationForest (1=Normal, -1=Anomaly):&quot;, anomaly_flags)</pre>
+          </div>
+          <div class="practice-slot">
+            <strong>✍️ Your Turn (Empty Cell Included in Notebook):</strong>
+            Look at the code above, then open the notebook and type it yourself from memory in the empty cell right below Exercise 9!
+          </div>
+        </div>
+        
+    </section>
+    
+  </main>
+
+  <script>
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-panel").forEach(function (el) {
+        el.classList.toggle("active", el.id === "tab-" + tabId);
+      });
+      document.querySelectorAll(".tab-btn").forEach(function (btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      });
+      window.location.hash = tabId;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function copyCode(button) {
+      var pre = button.closest(".code-box").querySelector(".code-body");
+      var text = pre.innerText || pre.textContent;
+      function done() {
+        var orig = button.textContent;
+        button.textContent = "✓ Copied!";
+        button.classList.add("copied");
+        setTimeout(function () {
+          button.textContent = orig;
+          button.classList.remove("copied");
+        }, 1500);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+      var hash = window.location.hash.replace("#", "");
+      if (["numpy", "pandas", "matplotlib", "sklearn"].indexOf(hash) !== -1) {
+        switchTab(hash);
+      }
+    });
+  </script>
+</body>
+</html>
