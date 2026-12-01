@@ -483,20 +483,31 @@
 
   <div class="layout">
     <aside class="sidebar" id="sidebar">
-      <div class="nav-label">Course Navigation</div>
+      <div class="nav-label">Day 1 — No-Code AI &amp; ML</div>
       <button class="nav-btn active" data-target="home" onclick="switchSection('home')">🏠 Home &amp; Quick Start</button>
       <button class="nav-btn" data-target="foundations" onclick="switchSection('foundations')">🧠 Module 1: AI, ML, DL &amp; GenAI</button>
       <button class="nav-btn" data-target="lab1" onclick="switchSection('lab1')">📧 Lab 1: Phishing Detection</button>
       <button class="nav-btn" data-target="lab2" onclick="switchSection('lab2')">🕸️ Lab 2: Anomaly Clustering</button>
 
+      <div class="nav-label">Day 2 — Python &amp; Core ML</div>
+      <button class="nav-btn" data-target="day2" onclick="switchSection('day2')">🐍 Day 2: ML &amp; Python Labs</button>
+
       <div class="nav-label">Direct Dataset Downloads</div>
       <a class="sidebar-dl" href="datasets/phishing_emails_dataset.csv" download="phishing_emails_dataset.csv">
         ⬇️ phishing_emails_dataset.csv
-        <small>Lab 1 • 215 rows × 12 cols</small>
+        <small>Day 1 Lab 1 • 215 rows × 12 cols</small>
       </a>
       <a class="sidebar-dl" href="datasets/network_login_clustering_dataset.csv" download="network_login_clustering_dataset.csv">
         ⬇️ network_login_clustering_dataset.csv
-        <small>Lab 2 • 215 rows × 10 cols</small>
+        <small>Day 1 Lab 2 • 215 rows × 10 cols</small>
+      </a>
+      <a class="sidebar-dl" href="datasets/cyber_threat_detection_dataset.csv" download="cyber_threat_detection_dataset.csv">
+        ⬇️ cyber_threat_detection_dataset.csv
+        <small>Day 2 Raw • 325 rows × 13 cols</small>
+      </a>
+      <a class="sidebar-dl" href="datasets/cyber_threat_features_engineered.csv" download="cyber_threat_features_engineered.csv">
+        ⬇️ cyber_threat_features_engineered.csv
+        <small>Day 2 Engineered • 319 rows × 35 cols</small>
       </a>
 
       <div class="nav-label">Tools Needed</div>
@@ -578,6 +589,12 @@
                 <td>Lab 2: Anomaly Clustering</td>
                 <td>Separate glitches from real hackers, scale features (<code>StandardScaler</code>), train K-Means, profile 4 SOC clusters</td>
                 <td><button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchSection('lab2')">Open Lab 2</button></td>
+              </tr>
+              <tr>
+                <td><strong>4</strong></td>
+                <td>Day 2: Core ML &amp; Python</td>
+                <td>Supervised Threat Classification vs. Unsupervised Anomaly Detection + Python basics, Feature Engineering &amp; Model Training notebooks</td>
+                <td><button class="btn btn-primary" style="padding: 6px 12px;" onclick="switchSection('day2')">Open Day 2</button></td>
               </tr>
             </tbody>
           </table>
@@ -1393,6 +1410,121 @@ Please explain it in 3 plain-English sentences with zero math symbols, using a s
 
         <div class="footer-nav">
           <button class="btn btn-outline" onclick="switchSection('lab1')">← Back to Lab 1</button>
+          <button class="btn btn-primary" onclick="switchSection('day2')">Continue to Day 2 (Python &amp; Core ML) →</button>
+        </div>
+      </section>
+
+      <!-- ==================== DAY 2 SECTION ==================== -->
+      <section id="day2" class="section-view">
+        <div class="hero">
+          <div class="hero-meta">
+            <span class="pill blue">Day 2 • Core Machine Learning</span>
+            <span class="pill purple">Beginner Python Included</span>
+            <span class="pill green">Google Colab &amp; Jupyter Ready</span>
+          </div>
+          <h1>Day 2: Core Machine Learning &amp; Python for Cybersecurity</h1>
+          <p style="font-size: 1.02rem; margin-bottom: 0;">
+            Designed for participants who are brand new to <strong>Python</strong> and <strong>Machine Learning</strong>: read the plain-English cybersecurity guide below first, then open <strong>Lab 1</strong> and <strong>Lab 2</strong> directly in Google Colab or Jupyter—starting from tiny sample examples up to real FinGuard SOC threat logs.
+          </p>
+        </div>
+
+        <h2>📖 Step 1: Read — Machine Learning in Simple Terms &amp; Cybersecurity</h2>
+
+        <h3>1. What Is Machine Learning?</h3>
+        <p>Imagine training a new Junior SOC Analyst. With <strong>traditional programming</strong>, you write rigid rules like <code>IF failed_logins &gt; 5 THEN block</code>—but attackers adapt (trying 4 passwords across 100 accounts) and rules break. With <strong>Machine Learning (ML)</strong>, instead of writing hand-coded <code>if/else</code> rules, you feed historical security events into an algorithm so the computer <strong>discovers the threat patterns on its own</strong>.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Supervised Learning → Threat Classification</th>
+                <th>Unsupervised Learning → Anomaly Detection</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Has Past "Answer Key"?</strong></td>
+                <td><strong>Yes!</strong> Logs are labeled (<code>Benign</code> vs. <code>Threat</code>)</td>
+                <td><strong>No!</strong> Zero labels—nobody knows which events are attacks yet</td>
+              </tr>
+              <tr>
+                <td><strong>Cybersecurity Scenario</strong></td>
+                <td><strong>Threat Classification:</strong> Block known phishing, brute-force, web attacks, or data theft automatically</td>
+                <td><strong>Anomaly Detection:</strong> Spot unknown zero-day spikes, weird 3 AM logins, or rogue traffic outliers</td>
+              </tr>
+              <tr>
+                <td><strong>Everyday Analogy</strong></td>
+                <td>Studying flashcards with answers on the back, then taking an exam</td>
+                <td>Sorting unknown keys by shape &amp; noticing one weird key that fits nothing</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout amber">
+          <span class="callout-title">⚠️ Why Accuracy Alone Can Fool a SOC (Precision vs. Recall)</span>
+          If 95% of traffic is safe, guessing <code>"Benign"</code> every time gives 95% accuracy—while missing 100% of attacks! In cybersecurity we track <strong>Recall</strong> (<em>out of all real attacks, how many did we catch?</em>) and <strong>Precision</strong> (<em>out of all alerts raised, how many were real threats vs. false alarms?</em>).
+        </div>
+
+        <h3>2. Why Two Notebooks Today? (One Dataset, Two Stages)</h3>
+        <p>Raw logs contain text like <code>"2026-11-15 02:41:00"</code> and <code>"http://verify-paypa1.net/auth?cmd=admin"</code>—ML math cannot multiply text! So Day 2 uses <strong>one cybersecurity dataset</strong> across two step-by-step notebooks:</p>
+        <ul>
+          <li><strong>Lab 1 (Feature Engineering):</strong> Learn Python basics from scratch → practice on 5 sample rows → clean <code>cyber_threat_detection_dataset.csv</code> and extract smart numeric clues (<code>login_hour</code>, <code>is_night_activity</code>, <code>url_length</code>, <code>has_suspicious_keyword</code>, <code>bytes_ratio</code>) → save <code>cyber_threat_features_engineered.csv</code>.</li>
+          <li><strong>Lab 2 (Model Training):</strong> Learn Python ML library basics → practice on 10 sample rows → train &amp; compare <strong>Logistic Regression</strong> &amp; <strong>Random Forest</strong> threat classifiers, inspect Confusion Matrices &amp; Feature Importance, and test <strong>Unsupervised Anomaly Detection</strong> (<code>IsolationForest</code>).</li>
+        </ul>
+
+        <h2>🧪 Step 2: Open the Hands-On Python Notebooks</h2>
+        <div class="card-grid">
+          <div class="card" style="border-top: 4px solid #2563eb;">
+            <span class="pill blue" style="margin-bottom: 10px;">Day 2 • Lab 1</span>
+            <h3>Feature Engineering &amp; Python Basics</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              Variables, strings, lists, loops, functions, and <code>pandas</code>—practice on 5 sample rows, then clean and extract 12+ threat clues from <code>cyber_threat_detection_dataset.csv</code>.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb" target="_blank" rel="noopener">🚀 Open in Colab</a>
+              <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+              <a class="btn btn-outline" href="notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb" download="day2_lab1_feature_engineering_cybersecurity.ipynb">⬇️ Download .ipynb</a>
+            </div>
+          </div>
+          <div class="card" style="border-top: 4px solid #7c3aed;">
+            <span class="pill purple" style="margin-bottom: 10px;">Day 2 • Lab 2</span>
+            <h3>Model Training &amp; Anomaly Detection</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              Imports, 2D arrays, tuple unpacking, and <code>fit() / predict()</code>—practice on 10 sample rows, then train Logistic Regression, Random Forest, and Isolation Forest on FinGuard logs.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a class="btn btn-purple" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb" target="_blank" rel="noopener">🚀 Open in Colab</a>
+              <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+              <a class="btn btn-outline" href="notebooks/day2_lab2_model_training_cybersecurity.ipynb" download="day2_lab2_model_training_cybersecurity.ipynb">⬇️ Download .ipynb</a>
+            </div>
+          </div>
+        </div>
+
+        <h2>📦 Day 2 Dataset (1 Starting Dataset → 1 Cleaned Output)</h2>
+        <div class="card-grid">
+          <div class="card">
+            <span class="pill blue" style="margin-bottom: 8px;">Start Here (Lab 1 Input)</span>
+            <h3>Raw Threat Detection CSV</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>325 rows × 13 columns.</strong> Your single starting dataset for Day 2—with raw timestamps, IPs, URLs, byte counts, 5 duplicates, 8 blanks, mixed casing, and negative glitches. <em>(Colab loads it automatically!)</em></p>
+            <a class="btn btn-outline" href="datasets/cyber_threat_detection_dataset.csv" download="cyber_threat_detection_dataset.csv">⬇️ cyber_threat_detection_dataset.csv</a>
+          </div>
+          <div class="card">
+            <span class="pill green" style="margin-bottom: 8px;">Generated by Lab 1 (Lab 2 Input)</span>
+            <h3>Engineered Features CSV</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>319 rows × 35 columns.</strong> Clean, numeric, one-hot encoded version of the exact same dataset—created when you run Lab 1 and loaded automatically in Lab 2.</p>
+            <a class="btn btn-outline" href="datasets/cyber_threat_features_engineered.csv" download="cyber_threat_features_engineered.csv">⬇️ cyber_threat_features_engineered.csv</a>
+          </div>
+        </div>
+
+        <div class="callout green">
+          <span class="callout-title">📄 Prefer the Full Printable Reading Doc?</span>
+          Read or download the full Markdown guide here: <a href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/docs/04-day2-ml-cybersecurity-foundations.md" target="_blank" rel="noopener">Module 2: Core ML &amp; Python Foundations on GitHub</a>.
+        </div>
+
+        <div class="footer-nav">
+          <button class="btn btn-outline" onclick="switchSection('lab2')">← Back to Day 1 Lab 2</button>
           <button class="btn btn-primary" onclick="switchSection('home')">🏠 Course Home</button>
         </div>
       </section>
@@ -1459,7 +1591,7 @@ Please explain it in 3 plain-English sentences with zero math symbols, using a s
 
     window.addEventListener("DOMContentLoaded", function () {
       var hash = window.location.hash.replace("#", "");
-      if (hash && ["home", "foundations", "lab1", "lab2"].indexOf(hash) !== -1) {
+      if (hash && ["home", "foundations", "lab1", "lab2", "day2"].indexOf(hash) !== -1) {
         switchSection(hash);
       }
     });
