@@ -491,6 +491,10 @@
 
       <div class="nav-label">Day 2 — Python &amp; Core ML</div>
       <button class="nav-btn" data-target="day2" onclick="switchSection('day2')">🐍 Day 2: ML &amp; Python Labs</button>
+      <a class="sidebar-dl" href="python-libraries-practice.html" style="margin-top: 4px;">
+        🧩 Python Libraries Practice
+        <small>NumPy • Pandas • Matplotlib • Sklearn</small>
+      </a>
 
       <div class="nav-label">Direct Dataset Downloads</div>
       <a class="sidebar-dl" href="datasets/phishing_emails_dataset.csv" download="phishing_emails_dataset.csv">
@@ -581,7 +585,7 @@
               <tr>
                 <td><strong>2</strong></td>
                 <td>Lab 1: Phishing Detection</td>
-                <td>Audit &amp; clean messy emails, encode categories, 80/20 Train/Test split, train Random Forest, read Confusion Matrix</td>
+                <td>Audit &amp; clean messy emails, encode categories, 80/20 Train/Test split, train Logistic Regression, read Confusion Matrix</td>
                 <td><button class="btn btn-outline" style="padding: 6px 12px;" onclick="switchSection('lab1')">Open Lab 1</button></td>
               </tr>
               <tr>
@@ -593,7 +597,7 @@
               <tr>
                 <td><strong>4</strong></td>
                 <td>Day 2: Core ML &amp; Python</td>
-                <td>Supervised Threat Classification vs. Unsupervised Anomaly Detection + Python basics, Feature Engineering &amp; Model Training notebooks</td>
+                <td>Python basics, Feature Engineering, Supervised <strong>Logistic Regression</strong> &amp; Unsupervised <strong>K-Means Clustering (Elbow Method)</strong> notebooks</td>
                 <td><button class="btn btn-primary" style="padding: 6px 12px;" onclick="switchSection('day2')">Open Day 2</button></td>
               </tr>
             </tbody>
@@ -931,14 +935,14 @@ Show me:
           <h3>Train the Phishing Classifier &amp; See What It Learned</h3>
           <div class="prompt-box">
             <div class="prompt-header">
-              <span>Prompt 5 — Train Random Forest Model</span>
+              <span>Prompt 5 — Train Logistic Regression Model</span>
               <button class="copy-btn" onclick="copyPrompt(this)">Copy Prompt</button>
             </div>
-            <pre class="prompt-body">Staying in your friendly mentor role, please train a beginner-friendly classification model (a Random Forest Classifier) on our 80% Training Set only.
+            <pre class="prompt-body">Staying in your friendly mentor role, please train a simple, classic beginner-friendly classification model (Logistic Regression, with StandardScaler on numeric features) on our 80% Training Set only.
 
 After training, tell me in plain English:
-1. Confirm the model was trained ONLY on the Training Set.
-2. What are the Top 5 most important clues (Feature Importance) the model used to decide if an email is phishing? Show a simple bar chart or ranked table.
+1. Confirm the model was trained ONLY on the Training Set (and the scaler was fit ONLY on the Training Set).
+2. What are the Top 5 most important clues (largest positive/negative weights) the model used to decide if an email is phishing? Show a simple bar chart or ranked table.
 3. Translate those Top 5 clues into real-world cybersecurity sense (e.g., why does domain age or urgency matter?).
 
 Do not test on the final Testing Set yet—we will do that in the next step!</pre>
@@ -1467,12 +1471,18 @@ Please explain it in 3 plain-English sentences with zero math symbols, using a s
           If 95% of traffic is safe, guessing <code>"Benign"</code> every time gives 95% accuracy—while missing 100% of attacks! In cybersecurity we track <strong>Recall</strong> (<em>out of all real attacks, how many did we catch?</em>) and <strong>Precision</strong> (<em>out of all alerts raised, how many were real threats vs. false alarms?</em>).
         </div>
 
-        <h3>2. Why Two Notebooks Today? (One Dataset, Two Stages)</h3>
-        <p>Raw logs contain text like <code>"2026-11-15 02:41:00"</code> and <code>"http://verify-paypa1.net/auth?cmd=admin"</code>—ML math cannot multiply text! So Day 2 uses <strong>one cybersecurity dataset</strong> across two step-by-step notebooks:</p>
+        <h3>2. Why Three Coding Labs Today? (Guided Code + ✍️ Your Turn Cells)</h3>
+        <p>Raw logs contain text like <code>"2026-11-15 02:41:00"</code> and <code>"http://verify-paypa1.net/auth?cmd=admin"</code>—ML math cannot multiply text! Every Day 2 notebook uses <strong>tiny, simple code snippets</strong>, explains <strong>every line</strong> in plain English, and gives you an empty <strong>✍️ Your Turn</strong> cell right below so you can practice writing the code yourself:</p>
         <ul>
-          <li><strong>Lab 1 (Feature Engineering):</strong> Learn Python basics from scratch → practice on 5 sample rows → clean <code>cyber_threat_detection_dataset.csv</code> and extract smart numeric clues (<code>login_hour</code>, <code>is_night_activity</code>, <code>url_length</code>, <code>has_suspicious_keyword</code>, <code>bytes_ratio</code>) → save <code>cyber_threat_features_engineered.csv</code>.</li>
-          <li><strong>Lab 2 (Model Training):</strong> Learn Python ML library basics → practice on 10 sample rows → train &amp; compare <strong>Logistic Regression</strong> &amp; <strong>Random Forest</strong> threat classifiers, inspect Confusion Matrices &amp; Feature Importance, and test <strong>Unsupervised Anomaly Detection</strong> (<code>IsolationForest</code>).</li>
+          <li><strong>Lab 1 (Feature Engineering):</strong> Learn Python basics from scratch → clean <code>cyber_threat_detection_dataset.csv</code> and extract smart numeric clues → save <code>cyber_threat_features_engineered.csv</code>.</li>
+          <li><strong>Lab 2 (Supervised Classification — Logistic Regression):</strong> Step-by-step guide (load CSV, 80/20 Train/Test split, <code>StandardScaler</code>, <code>LogisticRegression</code>, Confusion Matrix &amp; live threat probability predictions) with a <strong>✍️ Your Turn</strong> cell after every step.</li>
+          <li><strong>Lab 3 (Unsupervised Clustering — K-Means &amp; Elbow Method):</strong> Step-by-step guide on unlabeled SOC logins (<code>network_login_clustering_dataset.csv</code>): clean sensor glitches, scale features, find optimal <code>k</code> with the <strong>Elbow Method</strong>, train <strong>K-Means</strong> (<code>k=4</code>), visualize clusters, and profile 4 SOC threat personas—with a <strong>✍️ Your Turn</strong> cell after every step!</li>
         </ul>
+
+        <div class="callout purple">
+          <span class="callout-title">🧩 Need Extra Practice on Python Libraries First?</span>
+          Check out the <a href="python-libraries-practice.html">Interactive Python Libraries Practice Portal (NumPy, Pandas, Matplotlib &amp; Scikit-learn)</a> before or alongside Day 2!
+        </div>
 
         <h2>🧪 Step 2: Open the Hands-On Python Notebooks</h2>
         <div class="card-grid">
@@ -1488,33 +1498,51 @@ Please explain it in 3 plain-English sentences with zero math symbols, using a s
               <a class="btn btn-outline" href="notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb" download="day2_lab1_feature_engineering_cybersecurity.ipynb">⬇️ Download .ipynb</a>
             </div>
           </div>
-          <div class="card" style="border-top: 4px solid #7c3aed;">
-            <span class="pill purple" style="margin-bottom: 10px;">Day 2 • Lab 2</span>
-            <h3>Model Training &amp; Anomaly Detection</h3>
+          <div class="card" style="border-top: 4px solid #059669;">
+            <span class="pill green" style="margin-bottom: 10px;">Day 2 • Lab 2 (Supervised)</span>
+            <h3>Classification with Logistic Regression</h3>
             <p style="font-size: 0.92rem; color: var(--text-muted);">
-              Imports, 2D arrays, tuple unpacking, and <code>fit() / predict()</code>—practice on 10 sample rows, then train Logistic Regression, Random Forest, and Isolation Forest on FinGuard logs.
+              Tiny cells + full line-by-line explanations + <strong>✍️ Your Turn</strong> cells: load CSV, split 80/20, scale with <code>StandardScaler</code>, train <code>LogisticRegression</code>, inspect Confusion Matrix &amp; test new events.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-              <a class="btn btn-purple" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb" target="_blank" rel="noopener">🚀 Open in Colab</a>
+              <a class="btn btn-primary" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb" target="_blank" rel="noopener">🚀 Open in Colab</a>
               <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
               <a class="btn btn-outline" href="notebooks/day2_lab2_model_training_cybersecurity.ipynb" download="day2_lab2_model_training_cybersecurity.ipynb">⬇️ Download .ipynb</a>
             </div>
           </div>
+          <div class="card" style="border-top: 4px solid #7c3aed;">
+            <span class="pill purple" style="margin-bottom: 10px;">Day 2 • Lab 3 (Unsupervised)</span>
+            <h3>K-Means Clustering &amp; Elbow Method</h3>
+            <p style="font-size: 0.92rem; color: var(--text-muted);">
+              Tiny cells + full line-by-line explanations + <strong>✍️ Your Turn</strong> cells: load unlabeled login logs, clean glitches, scale numbers, plot the <strong>Elbow Method</strong>, train <code>KMeans</code> (<code>k=4</code>) &amp; profile 4 SOC groups!
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a class="btn btn-purple" href="https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb" target="_blank" rel="noopener">🚀 Open in Colab</a>
+              <a class="btn btn-outline" href="https://github.com/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb" target="_blank" rel="noopener">👁️ View on GitHub</a>
+              <a class="btn btn-outline" href="notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb" download="day2_lab3_kmeans_clustering_cybersecurity.ipynb">⬇️ Download .ipynb</a>
+            </div>
+          </div>
         </div>
 
-        <h2>📦 Day 2 Dataset (1 Starting Dataset → 1 Cleaned Output)</h2>
+        <h2>📦 Day 2 Datasets (Direct Downloads)</h2>
         <div class="card-grid">
           <div class="card">
-            <span class="pill blue" style="margin-bottom: 8px;">Start Here (Lab 1 Input)</span>
+            <span class="pill blue" style="margin-bottom: 8px;">Lab 1 Input</span>
             <h3>Raw Threat Detection CSV</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>325 rows × 13 columns.</strong> Your single starting dataset for Day 2—with raw timestamps, IPs, URLs, byte counts, 5 duplicates, 8 blanks, mixed casing, and negative glitches. <em>(Colab loads it automatically!)</em></p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>325 rows × 13 columns.</strong> Raw timestamps, IPs, URLs, byte counts, 5 duplicates, 8 blanks, mixed casing, and negative glitches. <em>(Colab loads it automatically!)</em></p>
             <a class="btn btn-outline" href="datasets/cyber_threat_detection_dataset.csv" download="cyber_threat_detection_dataset.csv">⬇️ cyber_threat_detection_dataset.csv</a>
           </div>
           <div class="card">
-            <span class="pill green" style="margin-bottom: 8px;">Generated by Lab 1 (Lab 2 Input)</span>
+            <span class="pill green" style="margin-bottom: 8px;">Lab 2 Input (Supervised)</span>
             <h3>Engineered Features CSV</h3>
-            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>319 rows × 35 columns.</strong> Clean, numeric, one-hot encoded version of the exact same dataset—created when you run Lab 1 and loaded automatically in Lab 2.</p>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>319 rows × 35 columns.</strong> Clean, numeric, one-hot encoded table used to train <strong>Logistic Regression</strong> in Lab 2.</p>
             <a class="btn btn-outline" href="datasets/cyber_threat_features_engineered.csv" download="cyber_threat_features_engineered.csv">⬇️ cyber_threat_features_engineered.csv</a>
+          </div>
+          <div class="card">
+            <span class="pill purple" style="margin-bottom: 8px;">Lab 3 Input (Unsupervised)</span>
+            <h3>Unlabeled Login Clustering CSV</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);"><strong>215 rows × 10 columns (No Labels).</strong> Unlabeled SOC login logs with sensor glitches &amp; 4 hidden groups for <strong>K-Means + Elbow Method</strong> in Lab 3.</p>
+            <a class="btn btn-outline" href="datasets/network_login_clustering_dataset.csv" download="network_login_clustering_dataset.csv">⬇️ network_login_clustering_dataset.csv</a>
           </div>
         </div>
 

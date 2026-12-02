@@ -232,11 +232,11 @@ Now for the exciting part: actually training the Machine Learning model!
 
 ### 📋 Copy-Paste Prompt 5 (Train Model & Inspect What It Learned)
 ```text
-Staying in your friendly mentor role, please train a beginner-friendly classification model (a Random Forest Classifier) on our 80% Training Set only.
+Staying in your friendly mentor role, please train a simple, classic beginner-friendly classification model (Logistic Regression, with StandardScaler on numeric features) on our 80% Training Set only.
 
 After training, tell me in plain English:
-1. Confirm the model was trained ONLY on the Training Set.
-2. What are the Top 5 most important clues (Feature Importance) the model used to decide if an email is phishing? Show a simple bar chart or ranked table.
+1. Confirm the model was trained ONLY on the Training Set (and the scaler was fit ONLY on the Training Set).
+2. What are the Top 5 most important clues (largest positive/negative weights) the model used to decide if an email is phishing? Show a simple bar chart or ranked table.
 3. Translate those Top 5 clues into real-world cybersecurity sense (e.g., why does domain age or urgency matter?).
 
 Do not test on the final Testing Set yet—we will do that in the next step!
@@ -245,14 +245,14 @@ Do not test on the final Testing Set yet—we will do that in the next step!
 ### ✅ Expected Output
 - **Confirmation:** Model trained on ~166 training emails.
 - **Top Features Ranked:**
-  1. `sender_domain_age_days` (Usually #1! Phishers register brand-new domains days before attacking, whereas Microsoft/HR domains are years old.)
-  2. `urgency_score` (Phishing emails create fake panic: *"expires in 2 hours!"*)
-  3. `spf_dkim_pass` (`Fail` strongly signals a spoofed sender.)
-  4. `num_links` (Phishing emails pack in more links hoping you click one.)
+  1. `sender_domain_age_days` (Strong negative weight for phishing—brand-new domains mean higher phishing risk, whereas Microsoft/HR domains are years old.)
+  2. `urgency_score` (Strong positive weight—phishing emails create fake panic: *"expires in 2 hours!"*)
+  3. `spf_dkim_pass` (`Fail` strongly pushes the score toward Phishing.)
+  4. `num_links` (More links increase phishing likelihood.)
   5. `word_count` / `attachment_type` (Short urgent lures or risky `.html`/`.zip`/`.exe` attachments.)
 
 ### 🧠 How to Understand What the AI Is Saying
-- **Random Forest Analogy:** Imagine asking a committee of 100 security analysts (decision trees), each looking at slightly different clues, and taking a majority vote. That's a **Random Forest**!
+- **Logistic Regression Analogy:** Imagine a security analyst keeping a scorecard: `urgency = 9` adds `+3` risk points, `spf_dkim = Fail` adds `+2.5` risk points, while `domain_age = 3000 days` subtracts `-4` risk points. If the final probability crosses 50%, it flags the email as **Phishing**!
 
 ---
 

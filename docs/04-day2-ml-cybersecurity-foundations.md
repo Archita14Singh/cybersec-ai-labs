@@ -117,9 +117,9 @@ Now imagine a harder situation: **Nobody has labeled your logs.** You just deplo
 
 ---
 
-## 5. Why Two Separate Coding Labs Today? (The Real ML Pipeline)
+## 5. Why Three Step-by-Step Coding Labs Today? (The Real ML Pipeline)
 
-Beginners often think Machine Learning is just calling `model.fit()`. In reality, **raw security logs cannot go straight into a model**:
+Beginners often think Machine Learning is just calling `model.fit()`. In reality, **raw security logs cannot go straight into a model**, and **Supervised** vs. **Unsupervised** problems need different approaches:
 
 ```text
 Raw Security Logs (Strings, Timestamps, URLs, Messy Text, Missing Values)
@@ -127,39 +127,35 @@ Raw Security Logs (Strings, Timestamps, URLs, Messy Text, Missing Values)
         ▼   [Day 2 — Lab 1: Feature Engineering & Extraction]
 Clean Numerical Feature Table (login_hour, is_night, url_length, bytes_ratio, ...)
         │
-        ▼   [Day 2 — Lab 2: Model Training & Evaluation]
-Trained Cybersecurity ML Model → Predicts Threats & Detects Anomalies!
+        ├──▶ [Day 2 — Lab 2: Supervised Classification (Logistic Regression)]
+        │      Learns from labeled history (0 = Benign, 1 = Threat) → Predicts new attacks!
+        │
+        └──▶ [Day 2 — Lab 3: Unsupervised Clustering (K-Means + Elbow Method)]
+               Groups unlabeled login sessions (network_login_clustering_dataset.csv)
+               → Discovers Normal Staff, Night Engineers, Brute-Force & Data Theft!
 ```
 
-### Look at Why Lab 1 Comes First:
-Consider a raw firewall/web log row:
-- `timestamp`: `"2026-11-18 02:41:00"`
-- `url`: `"http://verify-secure-paypa1.com/login?token=9981&redirect=admin"`
-- `bytes_sent`: `450000`, `bytes_received`: `1200`
-
-A Machine Learning equation **cannot multiply a URL string or a timestamp string**!  
-In **Lab 1**, you will learn the exact Python basics needed to extract smart numerical clues such as:
-- `hour = 2` and `is_night = 1`
-- `url_length = 61`, `has_suspicious_keyword = 1` (`"verify"`, `"login"`, `"admin"`)
-- `bytes_ratio = 374.6` (huge outbound upload compared to tiny download → possible data theft!)
-
-Then, in **Lab 2**, you will learn the Python & `scikit-learn` basics needed to feed those engineered features into real ML models, test them fairly, visualize what clues mattered most, and even run unsupervised anomaly detection!
+### Look at How Every Lab Guides You Step by Step:
+- **Lab 1 (Feature Engineering):** Turns raw strings and timestamps in `cyber_threat_detection_dataset.csv` into clean numeric features (`cyber_threat_features_engineered.csv`).
+- **Lab 2 (Supervised Classification — Logistic Regression):** Uses tiny code cells, full line-by-line explanations, and **`✍️ Your Turn`** practice cells to train a **Logistic Regression** threat classifier on `cyber_threat_features_engineered.csv`.
+- **Lab 3 (Unsupervised Clustering — K-Means & Elbow Method):** Uses tiny code cells, full line-by-line explanations, and **`✍️ Your Turn`** practice cells to clean `network_login_clustering_dataset.csv`, scale features, find optimal `k` with the **Elbow Method**, and train **K-Means Clustering**.
 
 ---
 
-## 6. How Each Notebook Is Structured (Zero-to-Hero Path)
+## 6. How Each Coding Lab Is Structured (For Complete Beginners)
 
-Because you may be brand new to **both Python and Machine Learning**, **both Lab 1 and Lab 2 follow the exact same 4-stage learning ladder**:
+Because you may be brand new to **both Python and Machine Learning**, our training notebooks follow a clear, repeatable rhythm:
 
-1. **Stage 1 — Plain-English Concept:** What are we doing and *why* does it matter?
-2. **Stage 2 — Essential Python Basics:** Only the exact Python building blocks needed for this lab, explained line by line in tiny runnable cells.
-3. **Stage 3 — Mini Practice on Sample Data:** Practice the syntax on 5–10 tiny manually typed rows so you can see every number change with your own eyes.
-4. **Stage 4 — Real Cybersecurity Dataset:** Apply your new skills step by step to a realistic **FinGuard SOC Threat Detection dataset** (`320` security events).
+1. **Plain-English Concept & Business Scenario:** Why are we doing this step?
+2. **Tiny Example Code Cell:** Short, simple Python code (3–10 lines) you can run immediately (`Shift + Enter`).
+3. **Line-by-Line Explanation:** Every single line of code translated into simple English.
+4. **✍️ Your Turn Practice Cell:** An empty code cell right below where you analyze the example above and write the code yourself!
 
 ---
 
 ## 🚀 Ready to Start Coding?
 
-Proceed to the two hands-on Jupyter Notebooks in order:
+Proceed to the three hands-on Jupyter Notebooks in order:
 1. **Lab 1:** [`notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb`](../notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb) — *Python Basics & Feature Extraction for Threat Detection*
-2. **Lab 2:** [`notebooks/day2_lab2_model_training_cybersecurity.ipynb`](../notebooks/day2_lab2_model_training_cybersecurity.ipynb) — *Python Libraries, Model Training, Threat Classification & Anomaly Detection*
+2. **Lab 2:** [`notebooks/day2_lab2_model_training_cybersecurity.ipynb`](../notebooks/day2_lab2_model_training_cybersecurity.ipynb) — *Supervised Threat Classification with Logistic Regression (Guided + Your Turn Cells)*
+3. **Lab 3:** [`notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb`](../notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb) — *Unsupervised Clustering with K-Means & the Elbow Method (Guided + Your Turn Cells)*

@@ -20,7 +20,8 @@ Welcome! This beginner-friendly learning kit teaches you **Artificial Intelligen
 | :---: | :--- | :--- | :--- |
 | **4** | **Day 2 Reading Guide** | Plain-English ML, **Supervised Threat Classification** & **Unsupervised Anomaly Detection** in cybersecurity | **[Read Module 2: Day 2 ML Foundations](./docs/04-day2-ml-cybersecurity-foundations.md)** |
 | **5** | **Day 2 Lab 1 (Notebook)** | **Python Basics & Feature Engineering:** Variables, strings, functions, `pandas`, tiny sample practice & SOC feature extraction | **[View Notebook](./notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab1_feature_engineering_cybersecurity.ipynb)** |
-| **6** | **Day 2 Lab 2 (Notebook)** | **Python Libraries & Model Training:** `scikit-learn` basics, Train/Test split, Logistic Regression, Random Forest & Isolation Forest | **[View Notebook](./notebooks/day2_lab2_model_training_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb)** |
+| **6** | **Day 2 Lab 2 (Notebook)** | **Supervised Classification (Logistic Regression):** Step-by-step tiny cells + `Your Turn` practice cells (`cyber_threat_features_engineered.csv`) | **[View Notebook](./notebooks/day2_lab2_model_training_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb)** |
+| **7** | **Day 2 Lab 3 (Notebook)** | **Unsupervised Clustering (K-Means + Elbow Method):** Step-by-step tiny cells + `Your Turn` practice cells (`network_login_clustering_dataset.csv`) | **[View Notebook](./notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb)** |
 
 ---
 
@@ -67,7 +68,8 @@ eng-ai/
 │   └── 04-day2-ml-cybersecurity-foundations.md            # Day 2 Module 2: ML, Threat Classification & Anomaly Detection
 ├── notebooks/
 │   ├── day2_lab1_feature_engineering_cybersecurity.ipynb  # Day 2 Lab 1: Python basics & feature extraction notebook
-│   └── day2_lab2_model_training_cybersecurity.ipynb       # Day 2 Lab 2: Python ML libraries & model training notebook
+│   ├── day2_lab2_model_training_cybersecurity.ipynb       # Day 2 Lab 2: Supervised Logistic Regression (Guided + Your Turn)
+│   └── day2_lab3_kmeans_clustering_cybersecurity.ipynb    # Day 2 Lab 3: Unsupervised K-Means & Elbow Method (Guided + Your Turn)
 ├── datasets/
 │   ├── phishing_emails_dataset.csv                        # Day 1 Lab 1 dataset (215 rows, messy + outliers)
 │   ├── network_login_clustering_dataset.csv               # Day 1 Lab 2 dataset (215 rows, unlabeled + glitches)
