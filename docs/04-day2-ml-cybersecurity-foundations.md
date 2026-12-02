@@ -137,7 +137,7 @@ Clean Numerical Feature Table (login_hour, is_night, url_length, bytes_ratio, ..
 
 ### Look at How Every Lab Guides You Step by Step:
 - **Lab 1 (Feature Engineering):** Turns raw strings and timestamps in `cyber_threat_detection_dataset.csv` into clean numeric features (`cyber_threat_features_engineered.csv`).
-- **Lab 2 (Supervised Classification — Logistic Regression):** Uses tiny code cells, full line-by-line explanations, and **`✍️ Your Turn`** practice cells to train a **Logistic Regression** threat classifier on `cyber_threat_features_engineered.csv`.
+- **Lab 2 (Supervised Classification — Logistic Regression via Perceptron Trick):** Uses tiny code cells, full line-by-line explanations, and **`✍️ Your Turn`** practice cells to teach how the **Perceptron Trick** pushes and pulls a decision boundary between Benign (`0`) and Threat (`1`) logs, then upgrades to smooth Sigmoid `LogisticRegression` on `cyber_threat_features_engineered.csv`.
 - **Lab 3 (Unsupervised Clustering — K-Means & Elbow Method):** Uses tiny code cells, full line-by-line explanations, and **`✍️ Your Turn`** practice cells to clean `network_login_clustering_dataset.csv`, scale features, find optimal `k` with the **Elbow Method**, and train **K-Means Clustering**.
 
 ---

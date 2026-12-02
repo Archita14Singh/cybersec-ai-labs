@@ -252,7 +252,7 @@ Do not test on the final Testing Set yet—we will do that in the next step!
   5. `word_count` / `attachment_type` (Short urgent lures or risky `.html`/`.zip`/`.exe` attachments.)
 
 ### 🧠 How to Understand What the AI Is Saying
-- **Logistic Regression Analogy:** Imagine a security analyst keeping a scorecard: `urgency = 9` adds `+3` risk points, `spf_dkim = Fail` adds `+2.5` risk points, while `domain_age = 3000 days` subtracts `-4` risk points. If the final probability crosses 50%, it flags the email as **Phishing**!
+- **Logistic Regression (Perceptron Trick Intuition):** Think of the model as drawing a dividing line between Safe (`0`) and Phishing (`1`) emails. Whenever it misclassifies a training email, the **Perceptron Trick** nudges the clue weights (`urgency`, `domain_age`, `spf_dkim`) to push safe emails to one side and phishing emails to the other—and Sigmoid turns that score into a smooth `0%–100%` Phishing probability!
 
 ---
 
