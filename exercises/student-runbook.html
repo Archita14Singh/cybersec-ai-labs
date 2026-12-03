@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Cybersecurity Labs - Student Runbook</title>
+<style>
+:root{color-scheme:light;--ink:#17243a;--muted:#52647c;--line:#d7e0ec;--blue:#1455a3;--pale:#f4f8fc;--green:#146c43}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:32px 20px 72px}h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;margin:0 0 12px}h2{font-size:1.55rem;margin:0}.lede{font-size:1.1rem;color:var(--muted);max-width:800px}
+.panel,.lab{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0;box-shadow:0 2px 8px #18324d0a}.panel h2{margin-bottom:8px}.callout{border-left:4px solid var(--blue);background:#eef5ff;padding:12px 16px;border-radius:6px;margin:16px 0}
+code,pre{font-family:Consolas,"Cascadia Code",monospace}.commands{background:#101a2a;color:#eaf1fa;border-radius:8px;padding:14px 16px;overflow:auto;white-space:pre}.dataset-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.tag{display:inline-block;background:#eaf2ff;color:#124d91;border-radius:999px;padding:5px 11px;text-decoration:none;font-size:.9rem}.tag:hover,a:hover{text-decoration:underline}.tag.local{background:#eef7ef;color:var(--green)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}nav a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--blue);text-decoration:none;font-size:.9rem}.lab-heading{display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}.lab-number{font-size:.84rem;text-transform:uppercase;letter-spacing:.06em;color:var(--blue);font-weight:700;min-width:190px;padding-top:5px}.lab h2{flex:1}.datasets{margin:14px 0}.source-link{margin:10px 0}.source-link a{color:var(--blue)}.code-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 8px}.code-head h3{margin:0;font-size:1.05rem}.copy-button{border:0;border-radius:7px;background:var(--blue);color:#fff;padding:9px 14px;font-weight:650;cursor:pointer}.copy-button:hover{background:#0d417f}pre{margin:0;background:#101a2a;color:#eaf1fa;border-radius:9px;padding:18px;overflow:auto;max-height:680px;white-space:pre;tab-size:4}pre code{font-size:.86rem}.tip{font-size:.91rem;color:var(--muted);margin:10px 0 0}.footer{color:var(--muted);font-size:.88rem;margin-top:28px}@media(max-width:620px){main{padding:22px 12px 48px}.panel,.lab{padding:16px}.lab-number{min-width:0;width:100%}.code-head{align-items:flex-start}}
+</style>
+</head>
+<body><main>
+<p style="margin:0 0 14px"><a class="tag" href="../index.html">← Back to Main Course Portal</a></p>
+<h1>AI Cybersecurity Labs - Student Runbook</h1>
+<p class="lede">A practical page for opening each exercise, getting its data, and running the completed lab code one at a time.</p>
+<div class="callout"><strong>Run from the course folder.</strong> Extract the whole course folder so <code>requirements.txt</code> and <code>datasets/</code> stay together. The code searches upward from your working folder for those two items; if it cannot find them, start Jupyter or the script from inside the extracted course folder.</div>
+<section class="panel"><h2>1. Set up Python once</h2><p>Use Python 3.11. Open a terminal in the folder containing <code>requirements.txt</code>, create the environment, install dependencies, and start Jupyter:</p><strong>Windows PowerShell</strong><pre class="commands">py -3.11 -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+.\.venv\Scripts\python -m notebook</pre><p><strong>macOS / Linux</strong></p><pre class="commands">python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m notebook</pre><p>Open the matching student notebook, select the <code>.venv</code> Python kernel if prompted, and run cells from top to bottom. Alternatively, copy a complete block below into one notebook cell. Each lab is independent; restart the kernel before switching to another block if you pasted multiple labs into the same notebook.</p></section>
+<section class="panel" id="datasets"><h2>2. Download the supplied datasets</h2><p>These are classroom-sized local files already included with the course. The links below download the same files the labs expect.</p><div class="dataset-list"><a class="tag" href="../datasets/network_flows.csv" download>network_flows.csv</a><a class="tag" href="../datasets/ddos_flows.csv" download>ddos_flows.csv</a><a class="tag" href="../datasets/mnist_classroom.npz" download>mnist_classroom.npz</a></div><p class="tip">Network flow CSVs are classroom samples derived from the corrected CIC-IDS2017 release. The MNIST classroom subset preserves train/test separation; original dataset: <a href="https://keras.io/api/datasets/mnist/">Keras MNIST</a>, license <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Module 4 Lab 3 generates a small synthetic table in code and needs no download.</p></section>
+<h2>3. Choose a lab</h2><nav><a href="#foundation">00_Deep_Learning_Start</a><a href="#m4-01">Module 4 - Lab 1 - Model Robustness</a><a href="#m4-02">Module 4 - Lab 2 - Defenses</a><a href="#m4-03">Module 4 - Lab 3 - AI Security Assessment</a><a href="#m4-04">Module 4 - Lab 4 - Secure AI Service</a><a href="#m5-01">Module 5 - Lab 1 - Intrusion Detection</a><a href="#m5-02">Module 5 - Lab 2 - DDoS Detection</a><a href="#m5-03">Module 5 - Lab 3 - Anomaly Detection</a><a href="#m5-04">Module 5 - Lab 4 - SOC Monitoring</a></nav>
+<section class="lab" id="foundation">
+  <div class="lab-heading"><span class="lab-number">00_Deep_Learning_Start</span><h2>Train and use your first neural network</h2></div>
+  <p>The overnight analyst needs a score for suspicious exam-portal connections.</p>
+  <p><strong>Goal:</strong> Build a small classifier from the flow CSV, train it, evaluate it, and run inference on individual unseen rows.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/network_flows.csv" download>Download network_flows.csv - 2.3 MB</a></div>
+  <p class="source-link"><a href="00_Deep_Learning_Start/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import pandas as pd
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+flows = pd.read_csv(data / &quot;network_flows.csv&quot;)
+features = [&quot;duration_ms&quot;, &quot;packets_out&quot;, &quot;packets_back&quot;, &quot;bytes_out&quot;, &quot;bytes_back&quot;]
+train = flows[flows[&quot;split&quot;] == &quot;train&quot;]
+validation = flows[flows[&quot;split&quot;] == &quot;validation&quot;]
+test = flows[flows[&quot;split&quot;] == &quot;test&quot;]
+display(flows[features + [&quot;label&quot;]].head())
+display(flows.groupby([&quot;split&quot;, &quot;label&quot;]).size().unstack())
+
+# ----- Step 2 -----
+target = &quot;label&quot;
+assert target in train.columns, &quot;Enter the label column name.&quot;
+
+x_train = train[features].to_numpy(dtype=&quot;float32&quot;)
+y_train = train[target].to_numpy()
+x_validation = validation[features].to_numpy(dtype=&quot;float32&quot;)
+y_validation = validation[target].to_numpy()
+x_test = test[features].to_numpy(dtype=&quot;float32&quot;)
+y_test = test[target].to_numpy()
+print(&quot;Training input shape&quot;, x_train.shape)
+
+# ----- Step 3 -----
+from tensorflow import keras
+
+keras.utils.set_random_seed(7)
+hidden_units = 8
+output_activation = &quot;sigmoid&quot;
+assert hidden_units and output_activation, &quot;Complete both model settings.&quot;
+scale = keras.layers.Normalization()
+scale.adapt(x_train)
+model = keras.Sequential([
+    keras.Input(shape=(len(features),)),
+    scale,
+    keras.layers.Dense(16, activation=&quot;relu&quot;),
+    keras.layers.Dense(hidden_units, activation=&quot;relu&quot;),
+    keras.layers.Dense(1, activation=output_activation),
+])
+model.compile(optimizer=&quot;adam&quot;, loss=&quot;binary_crossentropy&quot;, metrics=[&quot;accuracy&quot;])
+model.summary()
+
+# ----- Step 4 -----
+import matplotlib.pyplot as plt
+
+history = model.fit(
+    x_train, y_train, validation_data=(x_validation, y_validation),
+    epochs=4, batch_size=128, verbose=2,
+)
+plt.plot(history.epoch, history.history[&quot;loss&quot;], marker=&quot;o&quot;, label=&quot;Training&quot;)
+plt.plot(history.epoch, history.history[&quot;val_loss&quot;], marker=&quot;o&quot;, label=&quot;Validation&quot;)
+plt.xlabel(&quot;Epoch index (starts at 0)&quot;)
+plt.ylabel(&quot;Loss&quot;)
+plt.legend()
+plt.show()
+
+# ----- Step 5 -----
+threshold = 0.50
+assert threshold is not None, &quot;Set the alert cutoff.&quot;
+results = test[[&quot;label&quot;, &quot;attack_type&quot;]].copy()
+results[&quot;score&quot;] = model.predict(x_test, verbose=0).ravel()
+results[&quot;alert&quot;] = results[&quot;score&quot;] &gt;= threshold
+display(results.groupby(&quot;alert&quot;).head(3))
+false_alerts = (results[&quot;alert&quot;] &amp; results[&quot;label&quot;].eq(0)).sum()
+missed_attacks = (~results[&quot;alert&quot;] &amp; results[&quot;label&quot;].eq(1)).sum()
+print(&quot;False alerts&quot;, false_alerts, &quot;| missed attacks&quot;, missed_attacks)
+assert len(results) == len(y_test)
+
+# ----- Step 6 -----
+from tempfile import TemporaryDirectory
+
+row = x_test[:1]
+with TemporaryDirectory() as folder:
+    file = Path(folder) / &quot;exercise_model.keras&quot;
+    model.save(file)
+    restored = keras.models.load_model(file)
+    score = float(restored.predict(row, verbose=0)[0, 0])
+    print(f&quot;One flow score {score:.3f}&quot;)
+assert abs(score - results[&quot;score&quot;].iloc[0]) &lt; 1e-5</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m4-01">
+  <div class="lab-heading"><span class="lab-number">Module 4 - Lab 1 - Model Robustness</span><h2>Test a digit model under scanner noise</h2></div>
+  <p>Three exam-registration scanners produce different levels of smudging.</p>
+  <p><strong>Goal:</strong> Train a CNN, measure its accuracy at three noise levels, and inspect a confident mistake.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/mnist_classroom.npz" download>Download mnist_classroom.npz - 1.1 MB</a></div>
+  <p class="source-link"><a href="Module_4_Adversarial_AI/01_Model_Robustness/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import matplotlib.pyplot as plt
+import numpy as np
+from tensorflow import keras
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+keras.utils.set_random_seed(7)
+with np.load(data / &quot;mnist_classroom.npz&quot;) as digits:
+    x_train = digits[&quot;x_train&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_train = digits[&quot;y_train&quot;]
+    x_test = digits[&quot;x_test&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_test = digits[&quot;y_test&quot;]
+print(&quot;Training images&quot;, x_train.shape, &quot;| test images&quot;, x_test.shape)
+
+# ----- Step 2 -----
+plt.imshow(x_train[0, :, :, 0], cmap=&quot;gray&quot;)
+plt.title(f&quot;Known label {y_train[0]}&quot;)
+plt.axis(&quot;off&quot;)
+plt.show()
+
+# ----- Step 3 -----
+model = keras.Sequential([
+    keras.Input(shape=(28, 28, 1)),
+    keras.layers.Conv2D(8, 3, activation=&quot;relu&quot;),
+    keras.layers.MaxPooling2D(),
+    keras.layers.Flatten(),
+    keras.layers.Dense(10, activation=&quot;softmax&quot;),
+])
+model.compile(optimizer=&quot;adam&quot;, loss=&quot;sparse_categorical_crossentropy&quot;, metrics=[&quot;accuracy&quot;])
+
+model.fit(x_train, y_train, epochs=3, batch_size=128, verbose=2)
+
+# ----- Step 4 -----
+levels = [0.0, 0.20, 0.45]
+assert len(levels) == 3, &quot;Use three noise levels.&quot;
+noise = np.random.default_rng(11).normal(size=x_test.shape)
+accuracy = []
+for level in levels:
+    changed = np.clip(x_test + level * noise, 0, 1)
+    scores = model.predict(changed, verbose=0)
+    accuracy.append((scores.argmax(axis=1) == y_test).mean())
+plt.plot(levels, accuracy, marker=&quot;o&quot;)
+plt.xlabel(&quot;Noise level&quot;)
+plt.ylabel(&quot;Accuracy&quot;)
+plt.ylim(0, 1)
+plt.show()
+print(&quot;Accuracies&quot;, [round(value, 3) for value in accuracy])
+
+# ----- Step 5 -----
+predicted = scores.argmax(axis=1)
+mistakes = np.flatnonzero(predicted != y_test)
+if len(mistakes):
+    row = mistakes[scores[mistakes].max(axis=1).argmax()]
+    fig, axes = plt.subplots(1, 2, figsize=(5, 2.8))
+    for axis, images, title in zip(axes, [x_test, changed], [&quot;Original&quot;, &quot;Noisy&quot;]):
+        axis.imshow(images[row, :, :, 0], cmap=&quot;gray&quot;, vmin=0, vmax=1)
+        axis.set_title(title)
+        axis.axis(&quot;off&quot;)
+    plt.show()
+    print(f&quot;Known {y_test[row]} | predicted {predicted[row]} | confidence {scores[row].max():.1%}&quot;)
+else:
+    print(&quot;No mistakes at the selected noise level.&quot;)</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m4-02">
+  <div class="lab-heading"><span class="lab-number">Module 4 - Lab 2 - Defenses</span><h2>Train with noisy scans and set a review cutoff</h2></div>
+  <p>The portal&#x27;s scanners produce uneven image quality, and staff can manually review about one in five scans.</p>
+  <p><strong>Goal:</strong> Compare a clean-trained model and a noise-trained model, then set a confidence cutoff using a calibration batch.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/mnist_classroom.npz" download>Download mnist_classroom.npz - 1.1 MB</a></div>
+  <p class="source-link"><a href="Module_4_Adversarial_AI/02_Defenses/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import matplotlib.pyplot as plt
+import numpy as np
+from tensorflow import keras
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+keras.utils.set_random_seed(7)
+with np.load(data / &quot;mnist_classroom.npz&quot;) as digits:
+    x_train = digits[&quot;x_train&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_train = digits[&quot;y_train&quot;]
+    x_test = digits[&quot;x_test&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_test = digits[&quot;y_test&quot;]
+print(&quot;Training images&quot;, x_train.shape, &quot;| test images&quot;, x_test.shape)
+
+# ----- Step 2 -----
+model = keras.Sequential([
+    keras.Input(shape=(28, 28, 1)),
+    keras.layers.Conv2D(8, 3, activation=&quot;relu&quot;),
+    keras.layers.MaxPooling2D(),
+    keras.layers.Flatten(),
+    keras.layers.Dense(10, activation=&quot;softmax&quot;),
+])
+model.compile(optimizer=&quot;adam&quot;, loss=&quot;sparse_categorical_crossentropy&quot;, metrics=[&quot;accuracy&quot;])
+
+model.fit(x_train, y_train, epochs=3, batch_size=128, verbose=2)
+baseline = model
+
+# ----- Step 3 -----
+rng = np.random.default_rng(21)
+noise_strength = 0.25
+assert noise_strength is not None, &quot;Set the training noise strength.&quot;
+augmented = x_train.copy()
+noise = rng.normal(0, noise_strength, augmented[::2].shape)
+augmented[::2] = np.clip(augmented[::2] + noise, 0, 1)
+assert augmented.shape == x_train.shape
+print(&quot;Images altered&quot;, len(augmented[::2]))
+
+# ----- Step 4 -----
+keras.utils.set_random_seed(7)
+
+model = keras.Sequential([
+    keras.Input(shape=(28, 28, 1)),
+    keras.layers.Conv2D(8, 3, activation=&quot;relu&quot;),
+    keras.layers.MaxPooling2D(),
+    keras.layers.Flatten(),
+    keras.layers.Dense(10, activation=&quot;softmax&quot;),
+])
+model.compile(optimizer=&quot;adam&quot;, loss=&quot;sparse_categorical_crossentropy&quot;, metrics=[&quot;accuracy&quot;])
+
+model.fit(augmented, y_train, epochs=3, batch_size=128, verbose=2)
+defended = model
+
+# ----- Step 5 -----
+noisy_scans = np.clip(x_test + rng.normal(0, 0.30, x_test.shape), 0, 1)
+for name, classifier in [(&quot;Baseline&quot;, baseline), (&quot;Noise-trained&quot;, defended)]:
+    for condition, images in [(&quot;clean&quot;, x_test), (&quot;noisy&quot;, noisy_scans)]:
+        predicted = classifier.predict(images, verbose=0).argmax(axis=1)
+        print(f&quot;{name} | {condition} accuracy {(predicted == y_test).mean():.1%}&quot;)
+
+# ----- Step 6 -----
+review_budget = 0.20
+assert review_budget is not None, &quot;Set the review budget.&quot;
+probabilities = defended.predict(noisy_scans, verbose=0)
+confidence = probabilities.max(axis=1)
+half = len(noisy_scans) // 2
+selected = 0.0
+for candidate in [0.0, 0.55, 0.70, 0.85]:
+    review_rate = (confidence[:half] &lt; candidate).mean()
+    print(f&quot;Cutoff {candidate:.2f} | calibration review {review_rate:.1%}&quot;)
+    if review_rate &lt;= review_budget:
+        selected = candidate
+print(&quot;Selected cutoff&quot;, selected)
+
+# ----- Step 7 -----
+accepted = confidence[half:] &gt;= selected
+correct = probabilities[half:].argmax(axis=1) == y_test[half:]
+accepted_errors = int((accepted &amp; ~correct).sum())
+print(f&quot;Second-batch review rate {(~accepted).mean():.1%}&quot;)
+print(&quot;Accepted errors&quot;, accepted_errors)
+assert len(accepted) + half == len(y_test)</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m4-03">
+  <div class="lab-heading"><span class="lab-number">Module 4 - Lab 3 - AI Security Assessment</span><h2>Audit training labels and retest your control</h2></div>
+  <p>A new dataset for the exam-registration model must pass a data integrity review before training.</p>
+  <p><strong>Goal:</strong> Define a baseline, identify bad records, quarantine them, and write an evidence-backed assessment.</p>
+  <div class="datasets"><strong>Data:</strong> <span class="tag local">No external dataset - generated synthetic records</span></div>
+  <p class="source-link"><a href="Module_4_Adversarial_AI/03_AI_Security_Assessment/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import pandas as pd
+
+batch = pd.DataFrame({
+    &quot;scan_id&quot;: [201, 202, 202, 203, 204, 205],
+    &quot;recorded_label&quot;: [4, 7, 7, 12, 1, 8],
+    &quot;trusted_label&quot;: [4, 7, 7, 2, 1, 6],
+})
+display(batch)
+print(&quot;Rows&quot;, len(batch), &quot;| unique IDs&quot;, batch[&quot;scan_id&quot;].nunique())
+
+# ----- Step 2 -----
+largest_digit = 9
+assert largest_digit is not None, &quot;Set the largest valid digit.&quot;
+duplicate = batch.duplicated(&quot;scan_id&quot;, keep=False)
+invalid = ~batch[&quot;recorded_label&quot;].between(0, largest_digit)
+disagrees = batch[&quot;recorded_label&quot;].ne(batch[&quot;trusted_label&quot;])
+review = duplicate | invalid | disagrees
+flagged = batch.loc[review].copy()
+display(flagged)
+print(&quot;Rows marked for review&quot;, len(flagged))
+
+# ----- Step 3 -----
+quarantine = batch.loc[review].copy()
+approved = batch.loc[~review].copy()
+assert len(quarantine) + len(approved) == len(batch)
+assert approved[&quot;scan_id&quot;].is_unique
+assert approved[&quot;recorded_label&quot;].between(0, largest_digit).all()
+assert approved[&quot;recorded_label&quot;].eq(approved[&quot;trusted_label&quot;]).all()
+print(f&quot;Retest passed. Approved {len(approved)} of {len(batch)} rows.&quot;)</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m4-04">
+  <div class="lab-heading"><span class="lab-number">Module 4 - Lab 4 - Secure AI Service</span><h2>Build and verify a small local prediction API</h2></div>
+  <p>The portal accepts a normalized digit image and must send uncertain results to a reviewer.</p>
+  <p><strong>Goal:</strong> Train a model, verify the saved artifact, and test a local API&#x27;s request checks, rate limit, and review decision.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/mnist_classroom.npz" download>Download mnist_classroom.npz - 1.1 MB</a></div>
+  <p class="source-link"><a href="Module_4_Adversarial_AI/04_Secure_AI_Service/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import matplotlib.pyplot as plt
+import numpy as np
+from tensorflow import keras
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+keras.utils.set_random_seed(7)
+with np.load(data / &quot;mnist_classroom.npz&quot;) as digits:
+    x_train = digits[&quot;x_train&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_train = digits[&quot;y_train&quot;]
+    x_test = digits[&quot;x_test&quot;][..., None].astype(&quot;float32&quot;) / 255
+    y_test = digits[&quot;y_test&quot;]
+print(&quot;Training images&quot;, x_train.shape, &quot;| test images&quot;, x_test.shape)
+
+# ----- Step 2 -----
+digit_model = keras.Sequential([
+    keras.Input(shape=(28, 28, 1)),
+    keras.layers.Flatten(),
+    keras.layers.Dense(16, activation=&quot;relu&quot;),
+    keras.layers.Dense(10, activation=&quot;softmax&quot;),
+])
+digit_model.compile(optimizer=&quot;adam&quot;, loss=&quot;sparse_categorical_crossentropy&quot;)
+digit_model.fit(x_train[:3000], y_train[:3000], epochs=1, batch_size=128, verbose=2)
+
+# ----- Step 3 -----
+from hashlib import sha256
+from tempfile import TemporaryDirectory
+
+model_folder = TemporaryDirectory()
+approved_path = Path(model_folder.name) / &quot;digit_model.keras&quot;
+digit_model.save(approved_path)
+expected_digest = sha256(approved_path.read_bytes()).hexdigest()
+
+def load_checked_model(path, expected):
+    actual = sha256(path.read_bytes()).hexdigest()
+    if actual != expected:
+        raise ValueError(&quot;Model digest differs from the approved value.&quot;)
+    return keras.models.load_model(path, compile=False)
+
+model = load_checked_model(approved_path, expected_digest)
+print(&quot;Approved artifact loaded&quot;)
+
+# ----- Step 4 -----
+from hmac import compare_digest
+from time import monotonic
+from typing import Annotated
+
+from fastapi import FastAPI, Header, HTTPException
+from fastapi.testclient import TestClient
+from pydantic import BaseModel, Field
+
+pixel_count = 784
+request_limit = 2
+assert pixel_count and request_limit, &quot;Complete the pixel count and request limit.&quot;
+classroom_key = &quot;local-exercise-key&quot;
+review_cutoff = 1.01
+Pixel = Annotated[float, Field(ge=0, le=1, allow_inf_nan=False)]
+
+class Scan(BaseModel):
+    pixels: Annotated[list[Pixel], Field(min_length=pixel_count, max_length=pixel_count)]
+
+app = FastAPI()
+request_times = []
+events = []
+
+@app.post(&quot;/predict&quot;)
+def predict(scan: Scan, x_api_key: Annotated[str | None, Header()] = None):
+    if not compare_digest((x_api_key or &quot;&quot;).encode(), classroom_key.encode()):
+        raise HTTPException(status_code=401, detail=&quot;API key required&quot;)
+    now = monotonic()
+    request_times[:] = [seen for seen in request_times if now - seen &lt; 60]
+    if len(request_times) &gt;= request_limit:
+        raise HTTPException(status_code=429, detail=&quot;Request limit reached&quot;)
+    request_times.append(now)
+    image = np.array(scan.pixels, dtype=&quot;float32&quot;).reshape(1, 28, 28, 1)
+    scores = model(image, training=False).numpy()[0]
+    confidence = float(scores.max())
+    decision = &quot;human_review&quot; if confidence &lt; review_cutoff else &quot;accept&quot;
+    result = {&quot;digit&quot;: int(scores.argmax()), &quot;confidence&quot;: round(confidence, 3), &quot;decision&quot;: decision}
+    events.append(result)
+    return result
+
+# ----- Step 5 -----
+import json
+
+client = TestClient(app)
+headers = {&quot;X-API-Key&quot;: classroom_key}
+payload = {&quot;pixels&quot;: x_test[0].reshape(-1).tolist()}
+missing_key = client.post(&quot;/predict&quot;, json=payload)
+wrong_shape = client.post(&quot;/predict&quot;, headers=headers, json={&quot;pixels&quot;: [0.0]})
+attempts = [client.post(&quot;/predict&quot;, headers=headers, json=payload) for _ in range(3)]
+codes = [missing_key.status_code, wrong_shape.status_code, *[item.status_code for item in attempts]]
+print(&quot;HTTP status codes&quot;, codes)
+assert codes == [401, 422, 200, 200, 429]
+assert attempts[0].json()[&quot;decision&quot;] == &quot;human_review&quot;
+print(&quot;Event&quot;, json.dumps(events[0]))
+
+# ----- Step 6 -----
+unrelated_file = Path(model_folder.name) / &quot;unrelated.keras&quot;
+unrelated_file.write_bytes(b&quot;Different file used by the integrity test.&quot;)
+try:
+    load_checked_model(unrelated_file, expected_digest)
+except ValueError as error:
+    print(&quot;Integrity check passed:&quot;, error)
+else:
+    raise AssertionError(&quot;The unrelated file should have been rejected.&quot;)
+model_folder.cleanup()</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m5-01">
+  <div class="lab-heading"><span class="lab-number">Module 5 - Lab 1 - Intrusion Detection</span><h2>Compare flow rules and intrusion classifiers</h2></div>
+  <p>The exam portal needs a daytime detection rule. Its analyst can investigate up to 30 false alerts per 1,000 benign flows.</p>
+  <p><strong>Goal:</strong> Train logistic regression and a random forest, compare them with a rule, and select a cutoff using validation data.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/network_flows.csv" download>Download network_flows.csv - 2.3 MB</a></div>
+  <p class="source-link"><a href="Module_5_Network_Security/01_Intrusion_Detection/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import pandas as pd
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+flows = pd.read_csv(data / &quot;network_flows.csv&quot;)
+features = [&quot;duration_ms&quot;, &quot;packets_out&quot;, &quot;packets_back&quot;, &quot;bytes_out&quot;, &quot;bytes_back&quot;]
+train = flows[flows[&quot;split&quot;] == &quot;train&quot;]
+validation = flows[flows[&quot;split&quot;] == &quot;validation&quot;]
+test = flows[flows[&quot;split&quot;] == &quot;test&quot;]
+display(flows[features + [&quot;label&quot;]].head())
+display(flows.groupby([&quot;split&quot;, &quot;label&quot;]).size().unstack())
+
+# ----- Step 2 -----
+x_train = train[features]
+y_train = train[&quot;label&quot;]
+assert not x_train.isna().any().any()
+print(&quot;Training rows&quot;, len(train))
+
+# ----- Step 3 -----
+minimum_packets = 5
+assert minimum_packets is not None, &quot;Set the minimum outgoing packet count.&quot;
+rule = test[&quot;packets_out&quot;].ge(minimum_packets) &amp; test[&quot;packets_back&quot;].eq(0)
+print(&quot;Rule alerts&quot;, int(rule.sum()))
+
+# ----- Step 4 -----
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+
+logistic = make_pipeline(StandardScaler(), LogisticRegression(class_weight=&quot;balanced&quot;))
+logistic.fit(x_train, y_train)
+forest = RandomForestClassifier(n_estimators=20, max_depth=6, random_state=7, class_weight=&quot;balanced&quot;)
+forest.fit(x_train, y_train)
+
+# ----- Step 5 -----
+from sklearn.metrics import confusion_matrix
+
+budget = 30
+assert budget is not None, &quot;Enter the analyst&#x27;s false-alert budget.&quot;
+validation_scores = logistic.predict_proba(validation[features])[:, 1]
+outcomes = []
+for cutoff in [0.50, 0.70, 0.90, 1.01]:
+    alerts = validation_scores &gt;= cutoff
+    tn, fp, fn, tp = confusion_matrix(validation[&quot;label&quot;], alerts, labels=[0, 1]).ravel()
+    outcomes.append({
+        &quot;cutoff&quot;: cutoff, &quot;recall&quot;: tp / (tp + fn),
+        &quot;false_per_1000&quot;: 1_000 * fp / (tn + fp),
+    })
+table = pd.DataFrame(outcomes)
+display(table.round(3))
+eligible = table[table[&quot;false_per_1000&quot;] &lt;= budget]
+selected = eligible.sort_values([&quot;recall&quot;, &quot;false_per_1000&quot;], ascending=[False, True]).iloc[0]
+print(&quot;Chosen logistic cutoff&quot;, selected[&quot;cutoff&quot;])
+
+# ----- Step 6 -----
+logistic_alert = logistic.predict_proba(test[features])[:, 1] &gt;= selected[&quot;cutoff&quot;]
+forest_alert = forest.predict(test[features])
+results = []
+for name, predicted in [(&quot;Rule&quot;, rule), (&quot;Logistic&quot;, logistic_alert), (&quot;Forest&quot;, forest_alert)]:
+    tn, fp, fn, tp = confusion_matrix(test[&quot;label&quot;], predicted, labels=[0, 1]).ravel()
+    assert tn + fp + fn + tp == len(test)
+    results.append({&quot;detector&quot;: name, &quot;false_alerts&quot;: fp, &quot;missed&quot;: fn, &quot;caught&quot;: tp})
+display(pd.DataFrame(results))</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m5-02">
+  <div class="lab-heading"><span class="lab-number">Module 5 - Lab 2 - DDoS Detection</span><h2>Check a volume rule against a benign traffic surge</h2></div>
+  <p>Students log in just before an exam. The legitimate surge can look similar to a DDoS incident.</p>
+  <p><strong>Goal:</strong> Aggregate recorded flows into one-minute windows, calibrate a volume rule, and measure false alerts on a simulated login rush.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/ddos_flows.csv" download>Download ddos_flows.csv - 5.6 MB</a></div>
+  <p class="source-link"><a href="Module_5_Network_Security/02_DDoS_Detection/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import matplotlib.pyplot as plt
+import pandas as pd
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+records = pd.read_csv(data / &quot;ddos_flows.csv&quot;, parse_dates=[&quot;finished_at&quot;])
+records[&quot;minute&quot;] = records[&quot;finished_at&quot;].dt.floor(&quot;min&quot;)
+display(records.head())
+
+# ----- Step 2 -----
+count_method = &quot;size&quot;
+assert count_method, &quot;Choose the aggregation that counts rows.&quot;
+windows = records.groupby([&quot;minute&quot;, &quot;host&quot;], as_index=False).agg(
+    flow_count=(&quot;source&quot;, count_method),
+    source_count=(&quot;source&quot;, &quot;nunique&quot;),
+    packets=(&quot;packets&quot;, &quot;sum&quot;),
+    bytes=(&quot;bytes&quot;, &quot;sum&quot;),
+    label=(&quot;ddos&quot;, &quot;max&quot;),
+)
+assert not windows.duplicated([&quot;minute&quot;, &quot;host&quot;]).any()
+assert windows[&quot;flow_count&quot;].sum() == len(records)
+display(windows.head())
+
+# ----- Step 3 -----
+plt.plot(windows[&quot;minute&quot;], windows[&quot;flow_count&quot;], label=&quot;Recorded flow count&quot;)
+labeled = windows[windows[&quot;label&quot;] == 1]
+plt.scatter(labeled[&quot;minute&quot;], labeled[&quot;flow_count&quot;], color=&quot;tab:red&quot;, label=&quot;Labeled DDoS&quot;)
+plt.ylabel(&quot;Completed flows per minute&quot;)
+plt.xlabel(&quot;UTC&quot;)
+plt.xticks(rotation=25)
+plt.legend()
+plt.tight_layout()
+plt.show()
+
+# ----- Step 4 -----
+from sklearn.metrics import confusion_matrix
+
+percentile = 0.95
+assert percentile is not None, &quot;Set the percentile for normal windows.&quot;
+attack_minutes = labeled[&quot;minute&quot;].sort_values()
+split_at = attack_minutes.iloc[len(attack_minutes) // 2]
+earlier_normal = windows[(windows[&quot;minute&quot;] &lt; split_at) &amp; windows[&quot;label&quot;].eq(0)]
+later = windows[windows[&quot;minute&quot;] &gt;= split_at]
+cutoff = earlier_normal[&quot;flow_count&quot;].quantile(percentile)
+alert = later[&quot;flow_count&quot;] &gt; cutoff
+print(&quot;Flow count cutoff&quot;, round(cutoff, 2))
+print(confusion_matrix(later[&quot;label&quot;], alert, labels=[0, 1]))
+
+# ----- Step 5 -----
+rush = pd.DataFrame({
+    &quot;period&quot;: [&quot;Before the reminder&quot;, &quot;Sign-ins begin&quot;, &quot;Exam starts&quot;, &quot;Queue clears&quot;],
+    &quot;flow_count&quot;: [max(0, int(cutoff) - 1), int(cutoff) + 40, int(cutoff) + 120, int(cutoff) + 5],
+})
+rush[&quot;alert&quot;] = rush[&quot;flow_count&quot;] &gt; cutoff
+display(rush)
+print(&quot;False alerts in the simulated rush&quot;, int(rush[&quot;alert&quot;].sum()))</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m5-03">
+  <div class="lab-heading"><span class="lab-number">Module 5 - Lab 3 - Anomaly Detection</span><h2>Learn normal traffic and spot unusual flows</h2></div>
+  <p>The analyst has normal reference traffic this week and wants to see whether the model highlights unfamiliar port-scan flows.</p>
+  <p><strong>Goal:</strong> Train Isolation Forest on benign traffic, choose normal-traffic cutoffs, and measure false alerts and port-scan alerts on Friday.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/network_flows.csv" download>Download network_flows.csv - 2.3 MB</a></div>
+  <p class="source-link"><a href="Module_5_Network_Security/03_Anomaly_Detection/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import pandas as pd
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+flows = pd.read_csv(data / &quot;network_flows.csv&quot;)
+features = [&quot;duration_ms&quot;, &quot;packets_out&quot;, &quot;packets_back&quot;, &quot;bytes_out&quot;, &quot;bytes_back&quot;]
+train = flows[flows[&quot;split&quot;] == &quot;train&quot;]
+validation = flows[flows[&quot;split&quot;] == &quot;validation&quot;]
+test = flows[flows[&quot;split&quot;] == &quot;test&quot;]
+display(flows[features + [&quot;label&quot;]].head())
+display(flows.groupby([&quot;split&quot;, &quot;label&quot;]).size().unstack())
+
+# ----- Step 2 -----
+normal_label = 0
+assert normal_label is not None, &quot;Enter the label for benign traffic.&quot;
+normal_train = train[train[&quot;label&quot;] == normal_label]
+normal_validation = validation[validation[&quot;label&quot;] == normal_label]
+print(&quot;Normal reference rows&quot;, len(normal_train), &quot;| calibration rows&quot;, len(normal_validation))
+
+# ----- Step 3 -----
+from sklearn.ensemble import IsolationForest
+
+model = IsolationForest(n_estimators=30, random_state=7)
+model.fit(normal_train[features])
+calibration = -model.score_samples(normal_validation[features])
+friday_scores = -model.score_samples(test[features])
+print(&quot;Friday flows scored&quot;, len(friday_scores))
+
+# ----- Step 4 -----
+import matplotlib.pyplot as plt
+import numpy as np
+
+percentiles = [0.90, 0.99]
+assert len(percentiles) == 2, &quot;Enter two percentiles as fractions.&quot;
+cutoffs = np.quantile(calibration, percentiles)
+plt.hist(friday_scores, bins=25, alpha=0.7)
+for percentile, cutoff in zip(percentiles, cutoffs):
+    plt.axvline(cutoff, linestyle=&quot;--&quot;, label=f&quot;{percentile:.0%} cutoff&quot;)
+plt.xlabel(&quot;Friday anomaly score&quot;)
+plt.ylabel(&quot;Flow count&quot;)
+plt.legend()
+plt.show()
+
+# ----- Step 5 -----
+benign = test[&quot;label&quot;].eq(0)
+port_scan = test[&quot;attack_type&quot;].str.lower().str.replace(&quot; &quot;, &quot;&quot;).eq(&quot;portscan&quot;)
+assert port_scan.any()
+rows = []
+for percentile, cutoff in zip(percentiles, cutoffs):
+    alert = friday_scores &gt; cutoff
+    rows.append({
+        &quot;percentile&quot;: percentile, &quot;benign_flagged&quot;: int((alert &amp; benign).sum()),
+        &quot;port_scans_flagged&quot;: int((alert &amp; port_scan).sum()),
+        &quot;port_scans_total&quot;: int(port_scan.sum()),
+    })
+display(pd.DataFrame(rows))</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<section class="lab" id="m5-04">
+  <div class="lab-heading"><span class="lab-number">Module 5 - Lab 4 - SOC Monitoring</span><h2>Turn streams of detector results into analyst events</h2></div>
+  <p>The exam portal generates many related alerts. The analyst wants one record per destination host and minute.</p>
+  <p><strong>Goal:</strong> Read the supplied flow records, calculate three detection signals, combine them, and export a review queue.</p>
+  <div class="datasets"><strong>Data:</strong> <a class="tag" href="../datasets/network_flows.csv" download>Download network_flows.csv - 2.3 MB</a> <a class="tag" href="../datasets/ddos_flows.csv" download>Download ddos_flows.csv - 5.6 MB</a></div>
+  <p class="source-link"><a href="Module_5_Network_Security/04_SOC_Monitoring/student_exercise.ipynb">Open the student exercise notebook</a></p>
+  <div class="code-head"><h3>Copy and run the complete lab</h3><button type="button" class="copy-button" onclick="copyLab(this)">Copy code</button></div>
+  <pre><code class="language-python">from IPython.display import display
+
+# ----- Step 1 -----
+import pandas as pd
+
+from pathlib import Path
+
+here = Path.cwd()
+course = next(
+    (folder for folder in (here, *here.parents)
+     if (folder / &quot;requirements.txt&quot;).is_file() and (folder / &quot;datasets&quot;).is_dir()),
+    None,
+)
+if course is None:
+    raise FileNotFoundError(
+        &quot;Course files were not found. Start Jupyter or run this code from the &quot;
+        &quot;extracted course folder containing requirements.txt and datasets/.&quot;
+    )
+data = course / &quot;datasets&quot;
+
+flows = pd.read_csv(data / &quot;network_flows.csv&quot;)
+features = [&quot;duration_ms&quot;, &quot;packets_out&quot;, &quot;packets_back&quot;, &quot;bytes_out&quot;, &quot;bytes_back&quot;]
+train = flows[flows[&quot;split&quot;] == &quot;train&quot;]
+validation = flows[flows[&quot;split&quot;] == &quot;validation&quot;]
+test = flows[flows[&quot;split&quot;] == &quot;test&quot;]
+display(flows[features + [&quot;label&quot;]].head())
+display(flows.groupby([&quot;split&quot;, &quot;label&quot;]).size().unstack())
+
+# ----- Step 2 -----
+replay = test.copy()
+replay[&quot;finished_at&quot;] = pd.to_datetime(replay[&quot;finished_at&quot;], utc=True)
+replay = replay.sort_values(&quot;finished_at&quot;)
+replay[&quot;minute&quot;] = replay[&quot;finished_at&quot;].dt.floor(&quot;min&quot;)
+print(&quot;Friday rows&quot;, len(replay))
+
+# ----- Step 3 -----
+from sklearn.ensemble import IsolationForest, RandomForestClassifier
+
+intrusion = RandomForestClassifier(n_estimators=20, max_depth=6, random_state=7)
+intrusion.fit(train[features], train[&quot;label&quot;])
+replay[&quot;intrusion&quot;] = intrusion.predict(replay[features])
+anomaly = IsolationForest(n_estimators=20, random_state=7)
+anomaly.fit(train.loc[train[&quot;label&quot;].eq(0), features])
+normal_scores = -anomaly.score_samples(validation.loc[validation[&quot;label&quot;].eq(0), features])
+anomaly_cutoff = pd.Series(normal_scores).quantile(0.95)
+replay[&quot;anomaly&quot;] = (-anomaly.score_samples(replay[features]) &gt; anomaly_cutoff).astype(int)
+
+# ----- Step 4 -----
+records = pd.read_csv(data / &quot;ddos_flows.csv&quot;, parse_dates=[&quot;finished_at&quot;])
+records[&quot;minute&quot;] = records[&quot;finished_at&quot;].dt.floor(&quot;min&quot;)
+windows = records.groupby([&quot;minute&quot;, &quot;host&quot;]).size().rename(&quot;flow_count&quot;).reset_index()
+reference_end = windows[&quot;minute&quot;].min() + pd.Timedelta(minutes=30)
+reference = windows[windows[&quot;minute&quot;] &lt; reference_end]
+cutoff = reference[&quot;flow_count&quot;].quantile(0.95)
+windows[&quot;ddos&quot;] = windows[&quot;flow_count&quot;].gt(cutoff).astype(int)
+print(&quot;DDoS windows flagged&quot;, int(windows[&quot;ddos&quot;].sum()))
+
+# ----- Step 5 -----
+review_minimum = 2
+assert review_minimum is not None, &quot;Set the number of signals required for review.&quot;
+flow_events = replay.groupby([&quot;minute&quot;, &quot;host&quot;], as_index=False)[[&quot;intrusion&quot;, &quot;anomaly&quot;]].max()
+events = flow_events.merge(windows[[&quot;minute&quot;, &quot;host&quot;, &quot;ddos&quot;]], on=[&quot;minute&quot;, &quot;host&quot;],
+                          how=&quot;outer&quot;, validate=&quot;one_to_one&quot;)
+signals = [&quot;intrusion&quot;, &quot;anomaly&quot;, &quot;ddos&quot;]
+events[signals] = events[signals].fillna(0).astype(int)
+events[&quot;signal_count&quot;] = events[signals].sum(axis=1)
+alerts = events[events[&quot;signal_count&quot;] &gt; 0].copy()
+alerts[&quot;needs_review&quot;] = alerts[&quot;signal_count&quot;] &gt;= review_minimum
+assert not alerts.duplicated([&quot;minute&quot;, &quot;host&quot;]).any()
+assert alerts[&quot;signal_count&quot;].between(1, 3).all()
+print(&quot;Alerts&quot;, len(alerts), &quot;| review queue&quot;, int(alerts[&quot;needs_review&quot;].sum()))
+display(alerts.sort_values(&quot;signal_count&quot;, ascending=False).head(8))
+
+# ----- Step 6 -----
+from tempfile import TemporaryDirectory
+
+with TemporaryDirectory() as folder:
+    file = Path(folder) / &quot;exercise_alerts.jsonl&quot;
+    alerts.to_json(file, orient=&quot;records&quot;, lines=True, date_format=&quot;iso&quot;)
+    exported = pd.read_json(file, lines=True)
+assert len(exported) == len(alerts)
+print(&quot;Verified event records&quot;, len(exported))
+alerts.groupby(alerts[&quot;minute&quot;].dt.floor(&quot;15min&quot;)).size().plot(
+    title=&quot;Portal alert windows&quot;, xlabel=&quot;UTC&quot;, ylabel=&quot;Alerts&quot;
+)</code></pre>
+  <p class="tip">Paste the entire block into one notebook cell and run it, or save it as a <code>.py</code> file inside this course folder and run it from the course root.</p>
+</section>
+<p class="footer">For learning, start with the linked student exercise notebook and fill in its TODOs. The copyable blocks contain the completed, runnable reference version for checking your work. Keep all dataset files in the course <code>datasets/</code> folder.</p>
+</main>
+<script>
+async function copyLab(button){
+  const code=button.closest('.lab').querySelector('pre code').textContent;
+  try{await navigator.clipboard.writeText(code)}catch(error){
+    const area=document.createElement('textarea');area.value=code;area.style.position='fixed';area.style.opacity='0';document.body.appendChild(area);area.select();document.execCommand('copy');area.remove();
+  }
+  const old=button.textContent;button.textContent='Copied';setTimeout(()=>button.textContent=old,1400);
+}
+</script></body></html>
