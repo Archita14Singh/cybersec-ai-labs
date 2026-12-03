@@ -23,11 +23,11 @@ Welcome! This beginner-friendly learning kit teaches you **Artificial Intelligen
 | **6** | **Day 2 Lab 2 (Notebook)** | **Supervised Classification (Logistic Regression):** Step-by-step tiny cells + `Your Turn` practice cells (`cyber_threat_features_engineered.csv`) | **[View Notebook](./notebooks/day2_lab2_model_training_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab2_model_training_cybersecurity.ipynb)** |
 | **7** | **Day 2 Lab 3 (Notebook)** | **Unsupervised Clustering (K-Means + Elbow Method):** Step-by-step tiny cells + `Your Turn` practice cells (`network_login_clustering_dataset.csv`) | **[View Notebook](./notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb)** · **[Open in Colab](https://colab.research.google.com/github/Archita14Singh/cybersec-ai-labs/blob/main/notebooks/day2_lab3_kmeans_clustering_cybersecurity.ipynb)** |
 
-### Additional Exercises — Student Runbook (Deep Learning, Adversarial AI & SOC)
+### Day 4 — Exercises (Deep Learning, Adversarial AI & SOC)
 
 | Order | Resource | What You Will Learn | Link |
 | :---: | :--- | :--- | :--- |
-| **8** | **Student Runbook (HTML)** | `00_Deep_Learning_Start`, **Module 4 (Adversarial AI)** & **Module 5 (Network Security & SOC Monitoring)** exercises with copyable reference code | **[Open Student Runbook](./exercises/student-runbook.html)** · **[Live Link](https://archita14singh.github.io/cybersec-ai-labs/exercises/student-runbook.html)** |
+| **8** | **Day 4 Exercises (HTML)** | `00_Deep_Learning_Start`, **Module 4 (Adversarial AI)** & **Module 5 (Network Security & SOC Monitoring)** exercises with copyable reference code | **[Open Day 4 Exercises](./exercises/day-4-exercises.html)** · **[Live Link](https://archita14singh.github.io/cybersec-ai-labs/exercises/day-4-exercises.html)** |
 
 ---
 
@@ -77,7 +77,7 @@ eng-ai/
 │   ├── day2_lab2_model_training_cybersecurity.ipynb       # Day 2 Lab 2: Supervised Logistic Regression (Guided + Your Turn)
 │   └── day2_lab3_kmeans_clustering_cybersecurity.ipynb    # Day 2 Lab 3: Unsupervised K-Means & Elbow Method (Guided + Your Turn)
 ├── exercises/
-│   └── student-runbook.html                               # Additional exercises: Deep Learning, Module 4 & Module 5 runbook
+│   └── day-4-exercises.html                               # Day 4 Exercises: Deep Learning, Module 4 & Module 5 runbook
 ├── datasets/
 │   ├── phishing_emails_dataset.csv                        # Day 1 Lab 1 dataset (215 rows, messy + outliers)
 │   ├── network_login_clustering_dataset.csv               # Day 1 Lab 2 dataset (215 rows, unlabeled + glitches)
